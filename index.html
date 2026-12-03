@@ -195,8 +195,9 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
       <div class="ticks"><span>0%</span><span>25%</span><span>50%</span></div>
       <div class="presets">
         <button class="preset" data-xc="4">Amorphous film 4%</button>
-        <button class="preset" data-xc="32">Bottle wall 32%</button>
-        <button class="preset" data-xc="45">Polyester fibre 45%</button>
+        <button class="preset" data-xc="30">Bottle wall 30%</button>
+        <button class="preset" data-xc="33">Polyester fibre 33%</button>
+        <button class="preset" data-xc="38">Heat-set neck 38%</button>
       </div>
     </div>
   </div>
@@ -328,16 +329,23 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
   <div class="ruleout">
     <div class="card">
       <div class="numrow">
-        <div><div class="n" id="ro1a">+1.2 pts</div><div class="l">ceiling shift at 32% crystallinity</div></div>
-        <div><div class="n" id="ro1b">+0.7 pts</div><div class="l">ceiling shift at 45% crystallinity</div></div>
+        <div><div class="n" id="ro1a">+1.2 pts</div><div class="l">ceiling shift at 30% crystallinity</div></div>
+        <div><div class="n" id="ro1b">+0.7 pts</div><div class="l">ceiling shift at 38% crystallinity</div></div>
         <div><div class="n">349 aa</div><div class="l">LCC-ICCG · linker · HFBI</div></div>
       </div>
       <p style="font-size:14px;color:var(--ink-2);margin:14px 0 0">Raising surface coverage reaches the same plateau sooner. It does not raise it. Binding governs how fast the enzyme finds accessible chains — not how many chains are accessible. That number is set by chain packing before the enzyme arrives.</p>
+      <p style="font-size:14px;color:var(--ink-2);margin:12px 0 0"><b>And we cannot even design it confidently.</b> AlphaFold2 returned a mean pLDDT of 90.6, which looks excellent — until you read it by domain. The LCC domain is 97.5, but the 15-residue linker is <b>35.5</b>, and across the five models HFBI's closest approach to catalytic Ser131 ranges from 14.3 Å to 4.1 Å. In two of five models it packs against the catalytic Ser/His region.</p>
+      <div class="numrow" style="margin-top:12px">
+        <div><div class="n">97.5</div><div class="l">pLDDT · LCC domain</div></div>
+        <div><div class="n" style="color:var(--barrier)">35.5</div><div class="l">pLDDT · linker</div></div>
+        <div><div class="n">14.3→4.1 Å</div><div class="l">HFBI to Ser131 across models</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-3);margin:12px 0 0">The run returned no PAE matrix (<span class="mono">pae: null</span>), so inter-domain reliability rests on model disagreement rather than predicted aligned error. The catalytic triad itself is intact in all five models — Ser OG to His NE2 2.75–2.85 Å.</p>
     </div>
     <div class="finding">
       <div class="lab">Door closed</div>
       <div class="big">Same ceiling</div>
-      <p>Surface binding was never the bottleneck. Confirmed against our own structure prediction and the kinetic model.</p>
+      <p>Surface binding was never the bottleneck — and a mean pLDDT of 90.6 conceals a linker at 35 and a domain that may or may not be sitting on the active site.</p>
     </div>
   </div>
 </section>
@@ -361,6 +369,10 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
       <p>This also undercuts swelling agents justified purely by lowering T<sub>g</sub>. We keep the lever in the model above, flagged.</p>
     </div>
   </div>
+  <div class="card" style="margin-top:14px">
+    <p style="font-size:14px;color:var(--ink-2);margin:0"><b>Worse: heat actively works against you.</b> On pretreated post-consumer PET, crystallinity climbed to 24.7% after 9 h at 72 °C and hit 37.5% after only 6 h at 75 °C — and conversion at 75 °C was <em>lower</em>, attributed to faster recrystallisation. The substrate degrades as a substrate while you process it.</p>
+    <p style="font-size:13px;color:var(--ink-3);margin:11px 0 0">One honest caveat we keep in view: not every stall is crystallinity. Wild-type LCC on a different feed stalled at 31% after 3 days with crystallinity still at 10%, and adding fresh enzyme restored the original kinetics — that stall was enzyme inactivation. Rising crystallinity in a recovered residue also cannot, by itself, distinguish new crystals from preferential removal of amorphous material.</p>
+  </div>
 </section>
 
 <!-- 6 · proposal -->
@@ -376,6 +388,16 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
       <div class="step"><div class="sn">TEST</div><div class="st">Falsifiable readout</div><div class="sd">DSC for crystallinity, GPC for chain scission, HPLC for TPA release, across film / flake / textile.</div></div>
     </div>
   </div>
+  <div class="card" style="margin-top:16px">
+    <div class="kicker" style="margin-bottom:10px">Why it is worth doing</div>
+    <p style="font-size:14.5px;color:var(--ink-2);margin:0;max-width:72ch">Today the accessible fraction is created by an extruder: melt the plastic, quench it, mill it. A published process model puts that at <b>0.40 kWh/kg</b> for micronisation and <b>0.15 kWh/kg</b> for melt extrusion. A techno-economic analysis estimates that removing mechanical pretreatment altogether would cut process electricity by <b>67%</b>, overall process energy by nearly <b>50%</b>, and the minimum selling price of recovered terephthalic acid by <b>US$0.24/kg</b>.</p>
+    <div class="numrow" style="margin-top:13px">
+      <div><div class="n">0.55 kWh/kg</div><div class="l">extrusion + micronisation</div></div>
+      <div><div class="n">−67%</div><div class="l">process electricity if removed</div></div>
+      <div><div class="n">−$0.24/kg</div><div class="l">TPA minimum selling price</div></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin:11px 0 0">Moderate confidence — these are model inputs and a counterfactual, not metered plant consumption. A chemical route to accessibility is competing against that energy bill, not against the enzyme.</p>
+  </div>
 </section>
 
 <!-- 7 · evidence -->
@@ -386,7 +408,19 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
     <div class="ev"><div class="n">91.3% / 48 h</div><div class="t">LCC-ICCG on film at 4.2% crystallinity, 65 °C, pH-controlled reactor. Model gives 89%.</div><div class="c">reactor study</div></div>
     <div class="ev"><div class="n">19.2% / 144 h</div><div class="t">Same enzyme on semicrystalline powder at 32.5–35.7%. Model gives 30% — our largest residual.</div><div class="c">reactor study</div></div>
     <div class="ev"><div class="n">24.0% / 144 h</div><div class="t">Bottle-production fines at 37.3% crystallinity. Model gives 24%.</div><div class="c">reactor study</div></div>
-    <div class="ev"><div class="n">3× slower</div><div class="t">Raising crystallinity from 8.6% to 12.2% cut the maximum rate threefold at 50 °C.</div><div class="c">LCC-ICCG kinetics</div></div>
+    <div class="ev"><div class="n">3× slower</div><div class="t">Raising crystallinity from 8.6% to 12.2% cut the maximum rate threefold at 50 °C. Mobile amorphous fraction predicted rate better than total non-crystalline content.</div><div class="c">LCC-ICCG kinetics</div></div>
+    <div class="ev"><div class="n">22–27%</div><div class="t">Soluble-product release essentially ceased above this crystallinity on annealed disks (~17% for DuraPETase). Assay-specific, not a universal cutoff.</div><div class="c">annealed disk assay</div></div>
+    <div class="ev"><div class="n">90% / 9.3 h</div><div class="t">Tonne-scale benchmark on coloured post-consumer flakes at 72 °C — but only after extrusion and micronisation.</div><div class="c">Tournier et al.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="kicker" style="margin-bottom:10px">Crystallinity of real articles</div>
+    <div class="numrow" style="grid-template-columns:repeat(4,1fr)">
+      <div><div class="n">4.2%</div><div class="l">nominally amorphous film (DSC)</div></div>
+      <div><div class="n">25–35%</div><div class="l">beverage bottle wall</div></div>
+      <div><div class="n">27–33%</div><div class="l">drawn polyester filament (DSC)</div></div>
+      <div><div class="n">&gt;30%</div><div class="l">heat-crystallised neck finish</div></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin:11px 0 0">Specimen and design values, not population averages — location within an article matters enormously. The same mapped bottle measured over 25% in the wall and just 1.2% at an ordinary neck finish.</p>
   </div>
 </section>
 
@@ -398,6 +432,8 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
     <li>Rigid amorphous fraction is modelled as proportional to crystallinity. Real RAF depends on thermal history.</li>
     <li>The oxidative route carries a modelled 15% enzyme-activity penalty for radical inactivation, and the 45% lattice-opening figure is an assumption, not a measurement. It is the weakest number here.</li>
     <li>The swelling lever is retained but contested — see rule-out 2. We do not claim it works.</li>
+    <li>Not every stall is crystallinity. Wild-type LCC stalled at 31% with crystallinity still at 10%, and fresh enzyme restored the kinetics — that was enzyme inactivation. Our model attributes the plateau entirely to accessibility, which will overstate the crystallinity contribution in some systems.</li>
+    <li>Rising crystallinity measured in a recovered residue cannot by itself separate newly formed crystals from preferential removal of amorphous material.</li>
     <li>Product inhibition, dyes and finishes in textile waste, oxidant supply and solvent recovery costs are not modelled.</li>
   </ul>
 </div>
@@ -609,8 +645,8 @@ function render(){
   }
   v.innerHTML=txt;v.className="verdict "+cls;
 
-  var r1=ceilingOf(32,72,{fusion:true})-ceilingOf(32,72,{});
-  var r2=ceilingOf(45,72,{fusion:true})-ceilingOf(45,72,{});
+  var r1=ceilingOf(30,72,{fusion:true})-ceilingOf(30,72,{});
+  var r2=ceilingOf(38,72,{fusion:true})-ceilingOf(38,72,{});
   el("ro1a").textContent="+"+(r1*100).toFixed(1)+" pts";
   el("ro1b").textContent="+"+(r2*100).toFixed(1)+" pts";
 }
