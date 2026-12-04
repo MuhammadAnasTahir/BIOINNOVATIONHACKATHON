@@ -16,7 +16,7 @@ function mafOf(xc,o){
 function simulate(xc,T,o,tmax,dt){
   var maf=mafOf(xc,o), A=maf, B=1-maf;
   var S=(o.fusion?1.9:1)*(o.oxid?0.85:1);
-  if(o.oxid){ var mv=B*0.45; B-=mv; A+=mv; }
+  if(o.oxid){ var mv=B*(o.open===undefined?0.45:o.open); B-=mv; A+=mv; }
   var arr=Math.exp((45000/8.314)*(1/338.15-1/(T+273.15)));
   var E=arr/(1+Math.exp((T-84)/2.5));
   var rcc=RCC0/(1+Math.exp(-(T-68)/5));
@@ -32,7 +32,7 @@ function simulate(xc,T,o,tmax,dt){
 function ceilingOf(xc,T,o){var p=simulate(xc,T,o,300,0.2);return p[p.length-1].c;}
 function at(pts,t){var i=Math.round(t/(pts[1].t-pts[0].t));return pts[Math.min(i,pts.length-1)].c;}
 
-var st={xc:32,T:72,fusion:false,maf:false,oxid:false};
+var st={xc:32,T:72,fusion:false,maf:false,oxid:false,open:0.45};
 
 /* ================= shared helpers ================= */
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v));};
@@ -468,7 +468,7 @@ function numbers(){
 }
 var tween=null,verdictKey="";
 function render(){
-  var o={fusion:st.fusion,maf:st.maf,oxid:st.oxid},none={fusion:false,maf:false,oxid:false};
+  var o={fusion:st.fusion,maf:st.maf,oxid:st.oxid,open:st.open},none={fusion:false,maf:false,oxid:false};
   var cur=simulate(st.xc,st.T,o,TMAX,DT), base=simulate(st.xc,st.T,none,TMAX,DT);
   var ceil=ceilingOf(st.xc,st.T,o), cb=ceilingOf(st.xc,st.T,none);
   /* ceilings are fractions; the readout is in percentage points */
@@ -490,7 +490,7 @@ function render(){
     if(st.xc<=8){txt="<b>This is the published benchmark.</b> Amorphous PET at "+Math.round(ceil*100)+"% conversion — the state of the art, and only reachable after an extruder has melted and ground the plastic first.";cls="good";}
     else{txt="<b>Conversion stops at "+Math.round(ceil*100)+"%.</b> The rest is crystalline, plus the rigid amorphous layer pinned against it. No amount of enzyme reaches it.";cls="block";}
   }else if(st.oxid){
-    txt="<b>The ceiling moved "+ds+" points.</b> Radical chemistry creates chain scissions inside packed domains — small enough to enter where a 5 nm enzyme cannot. The only lever here that changes what is reachable.";cls="good";
+    txt="<b>The ceiling moved "+ds+" points</b> — <em>if</em> the pre-attack opens "+Math.round(st.open*100)+"% of the blocked pool, which nobody has measured. Radical chemistry is the only lever here that changes what is <em>reachable</em> rather than how fast it is reached — but how much it opens is our hypothesis, not a result.";cls=(d>3?"good":"block");
   }else if(st.fusion&&!st.maf){
     txt="<b>The ceiling barely moved — "+ds+" points.</b> Better binding reaches the same accessible chains sooner. It does not create new ones. This is rule-out 1.";cls="block";
   }else{
@@ -504,6 +504,7 @@ function render(){
 function sync(){
   el("xcv").textContent=st.xc+"%";el("tv").textContent=st.T+" °C";el("sceneTag").textContent=st.xc+"% crystalline";
   ["fusion","maf","oxid"].forEach(function(id){el("tg-"+id).dataset.on=st[id]?"1":"0";});
+  if(el("ofv")){el("ofv").textContent=Math.round(st.open*100)+"%";el("openctl").style.opacity=st.oxid?"1":".4";}
   Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.xc===st.xc));});
   render();
 }
@@ -511,6 +512,7 @@ function setXc(v){st.xc=v;el("xc").value=v;if(lattice.ok)lattice.build(v);sync()
 el("xc").addEventListener("input",function(e){setXc(+e.target.value);});
 el("temp").addEventListener("input",function(e){st.T=+e.target.value;sync();});
 ["fusion","maf","oxid"].forEach(function(id){el(id).checked=false;el(id).addEventListener("change",function(e){st[id]=e.target.checked;sync();});});
+if(el("openf")){el("openf").value=45;el("openf").addEventListener("input",function(e){st.open=(+e.target.value)/100;if(!st.oxid){st.oxid=true;el("oxid").checked=true;}sync();});}
 Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(b){b.addEventListener("click",function(){setXc(+b.dataset.xc);});});
 new ResizeObserver(draw).observe(chart);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);

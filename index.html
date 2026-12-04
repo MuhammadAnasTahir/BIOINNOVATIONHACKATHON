@@ -131,6 +131,12 @@
           <span><span class="tog-name">Oxidative pre-attack</span>
           <span class="tog-note">Chelator-mediated Fenton chemistry. Radicals enter where a 5 nm enzyme cannot.</span></span>
         </label>
+        <div class="ctl" id="openctl" style="margin-top:18px;opacity:.4;transition:opacity .2s">
+          <div class="ctl-head"><label for="openf">Blocked lattice opened <span style="color:var(--amber,#b4621a)">&mdash; assumption</span></label><span class="val" id="ofv">45%</span></div>
+          <input type="range" id="openf" min="0" max="80" step="5" value="45">
+          <div class="ticks"><span>0%</span><span>40%</span><span>80%</span></div>
+          <p class="cap" style="margin:6px 0 0">Nobody has measured this for PET. Move it &mdash; the ceiling is roughly linear in it, so our headline is a scenario, not a prediction.</p>
+        </div>
       </div>
       <div class="plot">
         <div class="chart-top">
@@ -250,14 +256,15 @@
       </figure>
     </div>
     <div class="s6-body">
-      <p class="rv">Both closed doors share a mechanism: they try to move chains. The remaining option does not. Brown-rot fungi degrade wood they cannot physically enter by secreting hydroquinones that cycle Fe³⁺/Fe²⁺ with H₂O₂, generating hydroxyl radicals. A hydroxyl radical is sub-nanometre; a hydrolase is roughly 5 nm.</p>
+      <p class="rv">Both closed doors share a mechanism: they try to move chains. The remaining option does not. <em>Gloeophyllum trabeum</em>, a brown-rot fungus, degrades crystalline cellulose it cannot physically enter &mdash; with no processive cellulase, just a secreted small-molecule cycle. <b>2,5-dimethoxyhydroquinone</b> reduces Fe³⁺ carried as <b>ferric oxalate</b>; O₂ supplies H₂O₂; the pair makes hydroxyl radicals. The reductase <b>QRD1</b> recycles the quinone. A hydroxyl radical is sub-nanometre; a hydrolase is roughly 5 nm.</p>
       <p class="quote rv">We send in something small enough to go where the enzyme cannot.</p>
+      <p class="cap rv" style="margin-top:14px"><b>What the literature does not support.</b> We looked specifically. There is <b>no published demonstration</b> of this chemistry depolymerising crystalline PET or raising subsequent LCC yield — the polymer precedent is water-soluble, and <em>insoluble</em> polystyrene responded only weakly to the same cycle. Chain scission can also backfire: PLA under <em>P. ostreatus</em> rose from 28.9% to 37.2% crystallinity. The mediator is established; the access gain is our hypothesis.</p>
     </div>
     <ol class="steps" id="steps">
-      <li><span class="label">Stage 1</span><h3>Chelator-mediated Fenton</h3><p>Biogenic hydroquinones reduce Fe³⁺; radicals create chain scissions inside packed domains.</p></li>
-      <li><span class="label">Stage 2</span><h3>Separation</h3><p>Staged in time or space — radicals inactivate the hydrolase, so the steps cannot be simultaneous.</p></li>
-      <li><span class="label">Stage 3</span><h3>LCC-ICCG depolymerisation</h3><p>The proven back end, now acting on a substrate with a far larger accessible fraction.</p></li>
-      <li><span class="label">Test</span><h3>Falsifiable readout</h3><p>DSC for crystallinity, GPC for chain scission, HPLC for TPA release, across film / flake / textile.</p></li>
+      <li><span class="label">Stage 1</span><h3>Cell-free DMHQ / Fe cycle</h3><p>Minimum set: reduced 2,5-DMHQ, redox-accessible iron, dissolved O₂. Demonstrated on a polymer — polystyrene sulfonate fell from M<sub>n</sub> 19.5 to 5.5 kDa in three days.</p></li>
+      <li><span class="label">Stage 2</span><h3>Quench, wash, re-buffer</h3><p>Two independent reasons the steps cannot be simultaneous: radicals inactivate the hydrolase, and the fungal cycle sits at pH 2–4 while LCC-ICCG needs pH 8–9.</p></li>
+      <li><span class="label">Stage 3</span><h3>LCC-ICCG depolymerisation</h3><p>The proven back end, now acting on a substrate with a larger accessible fraction.</p></li>
+      <li><span class="label">The deciding test</span><h3>One paired comparison, first</h3><p>One PET lot, split; pre-treat one half; both to LCC-ICCG. <b>HPLC terephthalate release</b> is the only readout that counts — surface roughening would not validate it.</p></li>
     </ol>
     <div class="worth">
       <div class="worth-text">
@@ -316,7 +323,7 @@
         <li>Rate constants are fitted to three literature endpoints measured on different geometries and feedstocks; absolute times are indicative. The <em>shape</em> and the <em>ceiling</em> are the claims.</li>
         <li>The powder datapoint is reproduced poorly (30% modelled vs 19.2% reported). Geometry and particle size differ between the calibration experiments and are not modelled.</li>
         <li>Rigid amorphous fraction is modelled as proportional to crystallinity. Real RAF depends on thermal history.</li>
-        <li>The oxidative route carries a modelled 15% enzyme-activity penalty for radical inactivation, and the 45% lattice-opening figure is an assumption, not a measurement. It is the weakest number here.</li>
+        <li>The oxidative route carries a modelled 15% enzyme-activity penalty for radical inactivation. The lattice-opening fraction is an assumption, not a measurement — the weakest number in this work, which is why it is a slider rather than a constant. No published study has measured it for PET.</li>
         <li>The swelling lever is retained but contested — see rule-out 2. We do not claim it works.</li>
         <li>Not every stall is crystallinity. Wild-type LCC stalled at 31% with crystallinity still at 10%, and fresh enzyme restored the kinetics — that was enzyme inactivation. Our model attributes the plateau entirely to accessibility, which will overstate the crystallinity contribution in some systems.</li>
         <li>Rising crystallinity measured in a recovered residue cannot by itself separate newly formed crystals from preferential removal of amorphous material.</li>
