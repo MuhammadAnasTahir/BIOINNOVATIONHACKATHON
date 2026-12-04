@@ -90,7 +90,7 @@ The biology we are copying is specific, named and characterised. The transfer to
 
 DMHQ reduces Fe³⁺ to Fe²⁺; O₂ reduction supplies H₂O₂; Fe²⁺ and H₂O₂ generate hydroxyl radicals. The radical is ~0.5 nm and diffuses where a 5 nm enzyme cannot. Other fungi run variants of the same cycle — *Rhodonia placenta* (laccase JGI 111314 oxidises DMHQ), *Serpula lacrymans*, *Coniophora puteana* (cellobiose dehydrogenase route).
 
-**Cell-free minimum component set: reduced 2,5-DMHQ + redox-accessible iron + dissolved O₂.** No live fungus and no dosed peroxide are required for a finite reaction. This has been run on a polymer: 20 µM FeSO₄ with 500 µM 2,5-DMHQ re-dosed on days 0, 1 and 2 at 28 °C cut polystyrene sulfonate from **M_n 19.5 ± 0.5 → 5.5 ± 0.1 kDa** in three days.
+**Cell-free minimum component set: reduced 2,5-DMHQ + redox-accessible iron + dissolved O₂.** No live fungus and no dosed peroxide are required for a finite reaction. This has been run on a polymer: 20 µM FeSO₄ with 500 µM 2,5-DMHQ re-dosed on days 0, 1 and 2 at 28 °C cut polystyrene sulfonate from **M<sub>n</sub> 19.5 ± 0.5 → 5.5 ± 0.1 kDa** in three days.
 
 ### Our three-step proposal
 
@@ -179,7 +179,7 @@ The page is static: no build step, nothing to install. Three.js and GSAP are bun
 15. Identification of 2,5-dimethoxy-1,4-benzoquinone and 4,5-dimethoxy-1,2-benzoquinone with their reduced partners in *Gloeophyllum trabeum* cultures and colonised spruce (~20 uM each at one week).
 16. *qrd1* / QRD1 - FMN-containing NADH-dependent quinone reductase of *G. trabeum*; *qrd2* / QRD2 heterologously expressed and catalytically active.
 17. Extracellular oxalate in 7-day *G. trabeum* cultures (500 +/- 150 uM); ferric oxalate speciation and the inhibitory effect of 2:1 and 3:1 oxalate:iron ratios on iron reduction.
-18. Cell-free DMHQ/Fe depolymerisation of polystyrene sulfonate - 20 uM FeSO4, 500 uM 2,5-DMHQ re-dosed days 0-2, 28 C, M_n 19.5 +/- 0.5 -> 5.5 +/- 0.1 kDa.
+18. Cell-free DMHQ/Fe depolymerisation of polystyrene sulfonate - 20 uM FeSO4, 500 uM 2,5-DMHQ re-dosed days 0-2, 28 C, M<sub>n</sub> 19.5 +/- 0.5 -> 5.5 +/- 0.1 kDa.
 19. 2,5-DMHQ in decaying aspen with *Rhodonia placenta* laccase (JGI 111314); 2,5-DMHQ in *Serpula lacrymans*-decayed wood with variegatic acid not detected; *Coniophora puteana* cellobiose dehydrogenase iron reduction.
 20. *Pleurotus sajor-caju* on PET pellets - 20.3% weight loss at 14 days (gravimetric, not terephthalate yield).
 21. *Pleurotus ostreatus* on PLA microplastics - crystallinity 28.86% -> 37.16% over 30 days, attributed predominantly to laccase.
