@@ -23,7 +23,7 @@ We tested the two intuitive ways to widen that access. The evidence closes both 
 |---|---|---|
 | **Rule-out 1** | Fuse a binding module to the hydrolase | Brizendine et al. measured this directly: particle-size reduction **raises rate, not conversion extent**. Our model encodes that finding; it does not independently prove it. Ceiling moves **~1 point**. |
 | **Rule-out 2** | Run above PET's glass transition to mobilise chains | **4.81 ± 0.83, 4.56 ± 0.64, 4.38 ± 0.86 mM/h** at initial bulk T<sub>g</sub> of 74.8, 68.9 and 60.4 °C — all three reactions at 68 °C, **not significantly different** |
-| **Proposal** *(hypothesis)* | Chelator-mediated Fenton pre-attack | Radicals are sub-nanometre; the enzyme is ~5 nm. **Ceiling moves +24 points** (bottle wall, X<sub>c</sub> 30%) or **+30** (heat-set neck, X<sub>c</sub> 38%) — *conditional on the pre-attack opening 45% of the blocked pool, which is an assumption.* |
+| **Proposal** *(hypothesis)* | Cell-free oxidative pre-attack modelled on *Gloeophyllum trabeum* | Radicals are sub-nanometre; the enzyme is ~5 nm. **Ceiling moves +24 points** (bottle wall, X<sub>c</sub> 30%) or **+30** (heat-set neck, X<sub>c</sub> 38%) — *conditional on the pre-attack opening 45% of the blocked pool, which is an assumption.* |
 
 Both closed doors share a mechanism: they try to *move chains*. Our proposal does not — it breaks them.
 
