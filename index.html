@@ -3,194 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110d">
 <title>Crystallinity Barrier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout: scroll narrative — 3D mechanism, chemistry, kinetic barrier, two rule-outs, proposal. */
-:root{
-  --bg:#f4f5f3; --surface:#fff; --surface-2:#eceeea;
-  --line:#d7dbd3; --line-strong:#b6bcb1;
-  --ink:#1b1f1b; --ink-2:#525a52; --ink-3:#7d857c;
-  --accent:#0f7a6c; --accent-soft:#d8ece7;
-  --barrier:#b4621a; --barrier-soft:#f6e5d4;
-  --ceiling:#8a4a93;
-  --scene:#e7eae5;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121513; --surface:#1a1e1b; --surface-2:#222724;
-  --line:#323a33; --line-strong:#4a534b;
-  --ink:#e9ece7; --ink-2:#a7b0a6; --ink-3:#7b847a;
-  --accent:#4fcfb5; --accent-soft:#16332d;
-  --barrier:#e3975a; --barrier-soft:#38281a;
-  --ceiling:#c89ad0; --scene:#141816;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#121513; --surface:#1a1e1b; --surface-2:#222724;
-  --line:#323a33; --line-strong:#4a534b;
-  --ink:#e9ece7; --ink-2:#a7b0a6; --ink-3:#7b847a;
-  --accent:#4fcfb5; --accent-soft:#16332d;
-  --barrier:#e3975a; --barrier-soft:#38281a;
-  --ceiling:#c89ad0; --scene:#141816;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);
-  font-family:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1140px;margin:0 auto;padding:26px 16px 60px}
-h1,h2,h3{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;text-wrap:balance;margin:0}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:18px}
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3)}
-
-header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
-h1{font-size:clamp(29px,4.6vw,46px);font-weight:800;letter-spacing:-.023em;line-height:1.03;margin-top:10px}
-.thesis{margin-top:13px;max-width:67ch;color:var(--ink-2);font-size:16px}
-.thesis b{color:var(--ink);font-weight:600}
-
-section{margin-top:34px}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
-.sec-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);
-  border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px}
-.sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.012em}
-.sec-sub{color:var(--ink-2);max-width:70ch;font-size:14.5px;margin:0 0 14px}
-
-/* 3D scene */
-.scene-wrap{position:relative;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--scene)}
-#scene{display:block;width:100%;height:400px}
-@media(max-width:700px){#scene{height:290px}}
-.scene-tag{position:absolute;left:14px;top:12px;font-family:"IBM Plex Mono",monospace;
-  font-size:11px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
-  padding:4px 9px;border-radius:5px}
-.scene-legend{position:absolute;right:14px;top:12px;display:flex;gap:12px;flex-wrap:wrap;
-  font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);padding:5px 9px;border-radius:5px}
-.scene-legend span{display:flex;align-items:center;gap:5px}
-.chip{width:9px;height:9px;border-radius:2px;flex:none}
-
-/* controls */
-.ctl{margin-bottom:18px}
-.ctl:last-child{margin-bottom:0}
-.ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.ctl-head label{font-size:13px;font-weight:600;color:var(--ink-2)}
-.val{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;display:block}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-strong)}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line-strong)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
-  background:var(--surface);border:2.5px solid var(--ink);margin-top:-6.5px;cursor:pointer}
-input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--surface);
-  border:2.5px solid var(--ink);cursor:pointer}
-input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.ticks{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;
-  font-size:10.5px;color:var(--ink-3);margin-top:2px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.preset{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:4px 8px;border-radius:5px;
-  cursor:pointer;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
-.preset:hover{border-color:var(--ink-3);color:var(--ink)}
-.preset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-.tog{display:flex;gap:11px;align-items:flex-start;padding:11px;border-radius:8px;cursor:pointer;
-  border:1px solid var(--line);margin-bottom:8px;background:var(--surface)}
-.tog:hover{border-color:var(--line-strong)}
-.tog input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none;cursor:pointer}
-.tog-name{font-size:13.5px;font-weight:600;line-height:1.25}
-.tog-note{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.4;display:block}
-.tog[data-on="1"]{border-color:var(--accent);background:var(--accent-soft)}
-.tog[data-on="1"] .tog-note{color:var(--ink-2)}
-
-.panels{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:860px){.panels{grid-template-columns:1fr}}
-.chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:4px}
-.chart-top h3{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
-.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);font-family:"IBM Plex Mono",monospace}
-.legend span{display:flex;align-items:center;gap:6px}
-.swatch{width:16px;border-top-width:2.5px;border-top-style:solid;flex:none}
-canvas{display:block;width:100%}
-#chart{height:290px}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-  border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:16px}
-@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--surface);padding:12px 13px}
-.stat .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
-.stat .v{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;margin-top:4px;letter-spacing:-.01em}
-.stat .s{font-size:11px;color:var(--ink-3);margin-top:1px}
-.verdict{margin-top:15px;padding:14px 16px;border-radius:9px;border-left:3px solid var(--ink-3);
-  background:var(--surface-2);font-size:14px;line-height:1.5}
-.verdict.good{border-left-color:var(--accent)}
-.verdict.block{border-left-color:var(--barrier)}
-
-/* rule-out blocks */
-.ruleout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:stretch}
-@media(max-width:860px){.ruleout{grid-template-columns:1fr}}
-.finding{border-left:3px solid var(--barrier);background:var(--barrier-soft);
-  border-radius:0 9px 9px 0;padding:15px 17px}
-.finding .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--barrier);font-weight:600}
-.finding .big{font-family:"Archivo",sans-serif;font-size:27px;font-weight:700;margin:6px 0 4px;letter-spacing:-.015em}
-.finding p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.numrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-  border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
-.numrow div{background:var(--surface);padding:11px 12px;text-align:center}
-.numrow .n{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600}
-.numrow .l{font-size:10.5px;color:var(--ink-3);margin-top:2px;line-height:1.3}
-
-.proposal{border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:20px}
-.proposal h3{font-size:19px;font-weight:700;letter-spacing:-.012em;margin-bottom:8px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:13px 14px}
-.step .sn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);font-weight:600}
-.step .st{font-size:13.5px;font-weight:600;margin-top:5px}
-.step .sd{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
-
-.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
-.ev{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:14px 15px}
-.ev .n{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;color:var(--accent)}
-.ev .t{font-size:12.5px;margin-top:5px;line-height:1.45}
-.ev .c{font-size:10.5px;color:var(--ink-3);margin-top:7px;font-family:"IBM Plex Mono",monospace}
-
-.caveat{margin-top:24px;padding:15px 17px;border:1px dashed var(--line-strong);border-radius:9px;
-  font-size:13px;color:var(--ink-2);line-height:1.6}
-.caveat h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-.caveat ul{margin:0;padding-left:18px}
-.caveat li{margin-bottom:5px}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;
-  color:var(--ink-3);font-family:"IBM Plex Mono",monospace;line-height:1.7}
-svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310231d'/%3E%3Cpath d='M10 5v22M16 5v22' stroke='%23c78645' stroke-width='3'/%3E%3Cpath d='M23 5c-4 5 4 7 0 11s4 7 0 11' fill='none' stroke='%233fa98f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div class="kicker">BioInnovation Hackathon 2026 · Track 02 · Environment &amp; Agriculture</div>
-  <h1>The crystallinity barrier</h1>
-  <p class="thesis">Enzymatic PET recycling is limited by <b>access</b>, not catalysis. We tested the two obvious ways to widen that access — binding engineering and heat — and <b>the evidence closes both doors</b>. What remains is chemical attack on the lattice itself.</p>
-</header>
-
-<!-- 1 · 3D mechanism -->
-<section>
-  <div class="sec-head"><span class="sec-num">01</span><h2>What the enzyme is up against</h2></div>
-  <p class="sec-sub">PET is semi-crystalline. Drag the slider: amber columns are crystalline lamellae with chains locked in a lattice; teal are mobile amorphous chains. The hydrolase can lift a mobile chain into its catalytic groove. Against a lamella it simply bounces.</p>
-  <div class="scene-wrap">
-    <canvas id="scene"></canvas>
-    <div class="scene-tag mono" id="sceneTag">32% crystalline</div>
-    <div class="scene-legend">
-      <span><i class="chip" style="background:#b4621a"></i>crystalline</span>
-      <span><i class="chip" style="background:#1aa189"></i>amorphous</span>
-      <span><i class="chip" style="background:#8f98a8"></i>hydrolase</span>
+<!-- Opening: waste → material → molecule. The thesis is revealed in three beats while scrolling. -->
+<header class="hero dark" id="hero">
+  <div class="hero-stage">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="hero-film" aria-hidden="true"></div>
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="label hero-label">BioInnovation Hackathon 2026 · Track 02 · Environment &amp; Agriculture</p>
+      <h1>The Crystallinity Barrier</h1>
+      <p class="thesis">
+        <span class="beat">Enzymatic PET recycling is limited by <b>access</b>, not catalysis.</span>
+        <span class="beat">We tested the two obvious ways to widen that access — binding engineering and heat — and <b>the evidence closes both doors</b>.</span>
+        <span class="beat">What remains is chemical attack on the lattice itself.</span>
+      </p>
     </div>
   </div>
-  <div class="card" style="margin-top:14px">
-    <div class="ctl" style="margin:0">
-      <div class="ctl-head"><label for="xc">Degree of crystallinity</label><span class="val" id="xcv">32%</span></div>
+</header>
+
+<main>
+
+<!-- 1 · 3D mechanism -->
+<section class="s1 dark" id="s1">
+  <div class="wrap s1-head">
+    <h2 class="rv"><span class="num">01</span>What the enzyme is up against</h2>
+    <p class="lead rv">PET is semi-crystalline. Drag the slider: amber columns are crystalline lamellae with chains locked in a lattice; teal are mobile amorphous chains. The hydrolase can lift a mobile chain into its catalytic groove. Against a lamella it simply bounces.</p>
+  </div>
+  <canvas id="scene" role="img" aria-label="3D model of PET chains with an enzyme moving across the surface. It is blocked wherever the chains are crystalline."></canvas>
+  <div class="wrap s1-ctl">
+    <output class="figure" id="xcv" for="xc">32%</output>
+    <div>
+      <div class="ctl-head"><label for="xc">Degree of crystallinity</label>
+        <div class="legend">
+          <span><i class="chip" style="background:var(--amber)"></i>crystalline</span>
+          <span><i class="chip" style="background:var(--teal)"></i>amorphous</span>
+          <span><i class="chip" style="background:var(--mist)"></i>hydrolase</span>
+        </div>
+      </div>
       <input type="range" id="xc" min="0" max="50" step="1" value="32">
       <div class="ticks"><span>0%</span><span>25%</span><span>50%</span></div>
       <div class="presets">
@@ -203,477 +60,287 @@ svg.chem{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
   </div>
 </section>
 
+<div class="blend night-ivory" aria-hidden="true"></div>
+
 <!-- 2 · chemistry -->
-<section>
-  <div class="sec-head"><span class="sec-num">02</span><h2>The reaction we want</h2></div>
-  <p class="sec-sub">A serine hydrolase cleaves the ester bonds of the PET backbone, releasing terephthalic acid and ethylene glycol — the monomers that can be repolymerised. The chemistry is solved. Getting a chain into the active site is not.</p>
-  <div class="card">
-    <svg class="chem" viewBox="0 0 760 170" role="img" aria-label="PET ester hydrolysis to terephthalic acid and ethylene glycol">
-      <defs>
-        <marker id="arw" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-          <polygon points="0 0, 9 3.5, 0 7" fill="var(--ink-2)"/>
-        </marker>
-      </defs>
-      <g stroke="var(--ink)" stroke-width="1.7" fill="none" stroke-linecap="round">
-        <!-- left continuation -->
-        <path d="M18 78 L44 92"/><path d="M44 92 L70 78"/><path d="M70 78 L96 92"/>
-        <text x="8" y="74" font-size="12" fill="var(--ink-3)" stroke="none" font-family="IBM Plex Mono">O</text>
-        <!-- ester carbonyl left -->
-        <path d="M96 92 L122 78"/>
-        <path d="M122 78 L122 52" stroke-width="1.7"/><path d="M127 79 L127 53"/>
-        <text x="114" y="46" font-size="13" fill="var(--ink)" stroke="none" font-family="IBM Plex Mono">O</text>
-        <!-- benzene ring -->
-        <polygon points="148,92 174,78 200,92 200,120 174,134 148,120" stroke="var(--ink)" stroke-width="1.7"/>
-        <circle cx="174" cy="106" r="15" stroke="var(--ink)" stroke-width="1.5"/>
-        <path d="M122 92 L148 106" />
-        <path d="M200 106 L226 92"/>
-        <!-- ester carbonyl right -->
-        <path d="M226 92 L226 66"/><path d="M231 93 L231 67"/>
-        <text x="218" y="60" font-size="13" fill="var(--ink)" stroke="none" font-family="IBM Plex Mono">O</text>
-        <path d="M226 92 L252 106"/>
-        <text x="248" y="120" font-size="12" fill="var(--ink-3)" stroke="none" font-family="IBM Plex Mono">O</text>
-        <path d="M264 112 L290 98"/>
-      </g>
-      <!-- scissile bond marker -->
-      <g>
-        <line x1="238" y1="76" x2="262" y2="124" stroke="var(--barrier)" stroke-width="2" stroke-dasharray="4 3"/>
-        <text x="266" y="80" font-size="10.5" fill="var(--barrier)" font-family="IBM Plex Mono" font-weight="600">scissile ester</text>
-      </g>
-      <text x="150" y="160" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono">PET repeat unit</text>
-      <!-- arrow -->
-      <line x1="330" y1="104" x2="408" y2="104" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
-      <text x="334" y="96" font-size="11" fill="var(--ink-2)" font-family="IBM Plex Mono">hydrolase</text>
-      <text x="336" y="122" font-size="11" fill="var(--ink-2)" font-family="IBM Plex Mono">+ H₂O</text>
-      <!-- products -->
-      <g stroke="var(--ink)" stroke-width="1.7" fill="none" stroke-linecap="round">
-        <polygon points="470,92 496,78 522,92 522,120 496,134 470,120"/>
-        <circle cx="496" cy="106" r="15" stroke-width="1.5"/>
-        <path d="M470 106 L444 92"/><path d="M444 92 L444 66"/><path d="M449 93 L449 67"/>
-        <path d="M444 92 L418 106"/>
-        <path d="M522 106 L548 92"/><path d="M548 92 L548 66"/><path d="M553 93 L553 67"/>
-        <path d="M548 92 L574 106"/>
-      </g>
-      <text x="408" y="60" font-size="12" fill="var(--ink)" font-family="IBM Plex Mono">O</text>
-      <text x="540" y="60" font-size="12" fill="var(--ink)" font-family="IBM Plex Mono">O</text>
-      <text x="404" y="118" font-size="12" fill="var(--ink-3)" font-family="IBM Plex Mono">HO</text>
-      <text x="572" y="118" font-size="12" fill="var(--ink-3)" font-family="IBM Plex Mono">OH</text>
-      <text x="432" y="160" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono">terephthalic acid (TPA)</text>
-      <g stroke="var(--ink)" stroke-width="1.7" fill="none" stroke-linecap="round">
-        <path d="M648 100 L674 114"/><path d="M674 114 L700 100"/>
-      </g>
-      <text x="630" y="96" font-size="12" fill="var(--ink-3)" font-family="IBM Plex Mono">HO</text>
-      <text x="700" y="96" font-size="12" fill="var(--ink-3)" font-family="IBM Plex Mono">OH</text>
-      <text x="630" y="160" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono">ethylene glycol (EG)</text>
-      <text x="612" y="110" font-size="15" fill="var(--ink-2)" font-family="IBM Plex Mono">+</text>
-    </svg>
+<section class="s2 light" id="s2">
+  <div class="wrap">
+    <div class="s2-head">
+      <h2 class="rv"><span class="num">02</span>The reaction we want</h2>
+      <p class="lead rv">A serine hydrolase cleaves the ester bonds of the PET backbone, releasing terephthalic acid and ethylene glycol — the monomers that can be repolymerised. The chemistry is solved. Getting a chain into the active site is not.</p>
+    </div>
+    <div class="rxn" id="rxn" role="img" aria-label="PET ester hydrolysis to terephthalic acid and ethylene glycol">
+      <figure class="r-pet">
+        <svg viewBox="0 0 360 190">
+          <g class="bonds"><path d="M225 61L254.4 78L254.4 112L225 129L195.6 112L195.6 78Z"/><circle cx="225" cy="95" r="19.7"/><path d="M254.4 78L283.9 61"/><path d="M281.3 61V38M286.5 61V38"/><path d="M195.6 112L166.1 129"/><path d="M163.5 129V152M168.7 129V152"/><path class="scissile" d="M283.9 61L304.7 73"/><path class="tail" d="M322 73L342.8 61"/><path class="scissile" d="M166.1 129L145.3 117"/><path d="M128 117L107.2 129"/><path d="M107.2 129L77.8 112"/><path d="M77.8 112L57 124"/><path class="tail" d="M39.7 124L18.9 112"/></g>
+          <path class="cut" pathLength="1" d="M290.1 84.2L307.1 54.8"/><path class="cut" pathLength="1" d="M159.9 105.8L142.9 135.2"/>
+          <g class="atoms"><text x="283.9" y="32.5" text-anchor="middle">O</text><text x="166.1" y="168.5" text-anchor="middle">O</text><text x="313.3" y="83.5" text-anchor="middle">O</text><text x="136.7" y="117.5" text-anchor="middle">O</text><text x="48.3" y="134.5" text-anchor="middle">O</text></g>
+          <text class="note" x="138" y="158" text-anchor="end">scissile ester</text>
+        </svg>
+        <figcaption>PET repeat unit</figcaption>
+      </figure>
+      <div class="r-arrow">
+        <span>hydrolase</span>
+        <svg viewBox="0 0 120 12"><path class="shaft" pathLength="1" d="M0 6H117"/><path class="tip" d="M110 1L118 6L110 11"/></svg>
+        <span>+ 2 H<sub>2</sub>O</span>
+      </div>
+      <figure class="r-tpa">
+        <svg viewBox="0 0 240 190">
+          <g class="bonds"><path d="M120 61L149.4 78L149.4 112L120 129L90.6 112L90.6 78Z"/><circle cx="120" cy="95" r="19.7"/><path d="M149.4 78L178.9 61"/><path d="M176.3 61V38M181.5 61V38"/><path d="M90.6 112L61.1 129"/><path d="M58.5 129V152M63.7 129V152"/><path d="M178.9 61L199.7 73"/><path d="M61.1 129L40.3 117"/></g><g class="atoms"><text x="178.9" y="32.5" text-anchor="middle">O</text><text x="61.1" y="168.5" text-anchor="middle">O</text><text x="202.8" y="83.5">OH</text><text x="37.2" y="117.5" text-anchor="end">HO</text></g>
+        </svg>
+        <figcaption>terephthalic acid (TPA)</figcaption>
+      </figure>
+      <span class="r-plus">+</span>
+      <figure class="r-eg">
+        <svg viewBox="0 0 150 190">
+          <g class="bonds"><path d="M39.5 98.5L60.3 86.5"/><path d="M60.3 86.5L89.7 103.5"/><path d="M89.7 103.5L110.5 91.5"/></g><g class="atoms"><text x="36.3" y="109" text-anchor="end">HO</text><text x="113.7" y="92">OH</text></g>
+        </svg>
+        <figcaption>ethylene glycol (EG)</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<!-- 3 · the barrier model -->
-<section>
-  <div class="sec-head"><span class="sec-num">03</span><h2>Where conversion stops</h2></div>
-  <p class="sec-sub">A four-compartment kinetic model, calibrated so it reproduces published reactor conversions for LCC-ICCG. Conversion plateaus at the <em>mobile amorphous fraction</em>. Crystalline domains, and the rigid amorphous layer they pin, are simply not reachable.</p>
+<div class="blend ivory-pine" aria-hidden="true"></div>
 
-  <div class="panels">
-    <div class="card">
-      <div class="ctl">
-        <div class="ctl-head"><label for="temp">Reaction temperature</label><span class="val" id="tv">72 °C</span></div>
+<!-- 3 · the barrier model -->
+<section class="s3 dark" id="s3">
+  <div class="wrap">
+    <div class="s3-head">
+      <h2 class="rv"><span class="num">03</span>Where conversion stops</h2>
+      <p class="lead rv">A four-compartment kinetic model, calibrated so it reproduces published reactor conversions for LCC-ICCG. Conversion plateaus at the <em>mobile amorphous fraction</em>. Crystalline domains, and the rigid amorphous layer they pin, are simply not reachable.</p>
+    </div>
+    <div class="panels">
+      <div class="controls">
+        <div class="ctl-head"><label for="temp">Reaction temperature</label><output class="val" id="tv" for="temp">72 °C</output></div>
         <input type="range" id="temp" min="35" max="90" step="1" value="72">
         <div class="ticks"><span>35 °C</span><span>62 °C</span><span>90 °C</span></div>
+        <h3 class="label">Intervention</h3>
+        <label class="tog" id="tg-fusion" data-on="0">
+          <input type="checkbox" id="fusion">
+          <span><span class="tog-name">Binding-module fusion</span>
+          <span class="tog-note">Hydrophobin HFBI fused to LCC-ICCG. Raises surface coverage.</span></span>
+        </label>
+        <label class="tog" id="tg-maf" data-on="0">
+          <input type="checkbox" id="maf">
+          <span><span class="tog-name">Swelling agent</span>
+          <span class="tog-note">Plasticiser converts rigid amorphous into mobile amorphous. Evidence contested — see rule-out 2.</span></span>
+        </label>
+        <label class="tog" id="tg-oxid" data-on="0">
+          <input type="checkbox" id="oxid">
+          <span><span class="tog-name">Oxidative pre-attack</span>
+          <span class="tog-note">Chelator-mediated Fenton chemistry. Radicals enter where a 5 nm enzyme cannot.</span></span>
+        </label>
       </div>
-      <h3 style="font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:22px 0 10px">Intervention</h3>
-      <label class="tog" id="tg-fusion" data-on="0">
-        <input type="checkbox" id="fusion">
-        <span><span class="tog-name">Binding-module fusion</span>
-        <span class="tog-note">Hydrophobin HFBI fused to LCC-ICCG. Raises surface coverage.</span></span>
-      </label>
-      <label class="tog" id="tg-maf" data-on="0">
-        <input type="checkbox" id="maf">
-        <span><span class="tog-name">Swelling agent</span>
-        <span class="tog-note">Plasticiser converts rigid amorphous into mobile amorphous. Evidence contested — see rule-out 2.</span></span>
-      </label>
-      <label class="tog" id="tg-oxid" data-on="0">
-        <input type="checkbox" id="oxid">
-        <span><span class="tog-name">Oxidative pre-attack</span>
-        <span class="tog-note">Chelator-mediated Fenton chemistry. Radicals enter where a 5 nm enzyme cannot.</span></span>
-      </label>
-    </div>
-
-    <div>
-      <div class="card">
+      <div class="plot">
         <div class="chart-top">
-          <h3>PET conversion to soluble monomer</h3>
+          <h3>PET conversion to soluble monomer <span class="mono" id="sceneTag">32% crystalline</span></h3>
           <div class="legend">
-            <span><i class="swatch" style="border-top-color:var(--accent)"></i>intervention</span>
-            <span><i class="swatch" style="border-top-color:var(--ink-3);border-top-style:dashed"></i>untreated</span>
-            <span><i class="swatch" style="border-top-color:var(--ceiling);border-top-style:dotted"></i>ceiling</span>
+            <span><i class="swatch" style="border-top-color:var(--teal)"></i>intervention</span>
+            <span><i class="swatch" style="border-top-color:var(--mist);border-top-style:dashed"></i>untreated</span>
+            <span><i class="swatch" style="border-top-color:var(--amber);border-top-style:dotted"></i>ceiling</span>
           </div>
         </div>
-        <canvas id="chart"></canvas>
+        <canvas id="chart" role="img" aria-label="Modelled PET conversion over 72 hours"></canvas>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="k">at 24 h</div><div class="v" id="s24">—</div><div class="s">conversion</div></div>
-        <div class="stat"><div class="k">at 72 h</div><div class="v" id="s72">—</div><div class="s">conversion</div></div>
-        <div class="stat"><div class="k">ceiling</div><div class="v" id="sceil">—</div><div class="s">mobile amorphous</div></div>
-        <div class="stat"><div class="k">vs untreated</div><div class="v" id="sdelta">—</div><div class="s">ceiling shift</div></div>
-      </div>
-      <div class="verdict" id="verdict"></div>
     </div>
+    <div class="stats">
+      <div><div class="figure" id="s24">—</div><div class="k">conversion at 24 h</div></div>
+      <div><div class="figure" id="s72">—</div><div class="k">conversion at 72 h</div></div>
+      <div><div class="figure" id="sceil">—</div><div class="k">ceiling, mobile amorphous</div></div>
+      <div><div class="figure" id="sdelta">—</div><div class="k">ceiling shift vs untreated</div></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- 4 · rule-out 1 -->
-<section>
-  <div class="sec-head"><span class="sec-num">04</span><h2>Rule-out 1 — surface binding</h2></div>
-  <p class="sec-sub">The intuitive fix is to make the enzyme stick to the plastic. We designed the construct and modelled it: mature LCC-ICCG, a (GGGGS)₃ linker, and hydrophobin HFBI — 349 residues, catalytic triad at Ser131–Asp176–His208.</p>
-  <div class="ruleout">
-    <div class="card">
-      <div class="numrow">
-        <div><div class="n" id="ro1a">+1.2 pts</div><div class="l">ceiling shift at 30% crystallinity</div></div>
-        <div><div class="n" id="ro1b">+0.7 pts</div><div class="l">ceiling shift at 38% crystallinity</div></div>
-        <div><div class="n">349 aa</div><div class="l">LCC-ICCG · linker · HFBI</div></div>
-      </div>
-      <p style="font-size:14px;color:var(--ink-2);margin:14px 0 0">Raising surface coverage reaches the same plateau sooner. It does not raise it. Binding governs how fast the enzyme finds accessible chains — not how many chains are accessible. That number is set by chain packing before the enzyme arrives.</p>
-      <p style="font-size:14px;color:var(--ink-2);margin:12px 0 0"><b>And we cannot even design it confidently.</b> AlphaFold2 returned a mean pLDDT of 90.6, which looks excellent — until you read it by domain. The LCC domain is 97.5, but the 15-residue linker is <b>35.5</b>, and across the five models HFBI's closest approach to catalytic Ser131 ranges from 14.3 Å to 4.1 Å. In two of five models it packs against the catalytic Ser/His region.</p>
-      <div class="numrow" style="margin-top:12px">
-        <div><div class="n">97.5</div><div class="l">pLDDT · LCC domain</div></div>
-        <div><div class="n" style="color:var(--barrier)">35.5</div><div class="l">pLDDT · linker</div></div>
-        <div><div class="n">14.3→4.1 Å</div><div class="l">HFBI to Ser131 across models</div></div>
-      </div>
-      <p style="font-size:13px;color:var(--ink-3);margin:12px 0 0">The run returned no PAE matrix (<span class="mono">pae: null</span>), so inter-domain reliability rests on model disagreement rather than predicted aligned error. The catalytic triad itself is intact in all five models — Ser OG to His NE2 2.75–2.85 Å.</p>
+<section class="s4 dark" id="s4">
+  <div class="wrap s4-grid">
+    <div class="s4-visual">
+      <canvas id="protein" role="img" aria-label="Ribbon and surface rendering of leaf-branch compost cutinase with its catalytic site highlighted"></canvas>
+      <p class="cap">LCC crystal structure, PDB 6THT. Amber marks the catalytic site. This is the enzyme alone, not the predicted fusion.</p>
     </div>
-    <div class="finding">
-      <div class="lab">Door closed</div>
-      <div class="big">Same ceiling</div>
+    <div class="s4-text">
+      <h2 class="rv"><span class="num">04</span>Rule-out 1 — surface binding</h2>
+      <p class="lead rv">The intuitive fix is to make the enzyme stick to the plastic. We designed the construct and modelled it: mature LCC-ICCG, a (GGGGS)₃ linker, and hydrophobin HFBI — 349 residues, catalytic triad at Ser131–Asp176–His208.</p>
+      <div class="pair">
+        <div><div class="figure" id="ro1a">+1.2 pts</div><div class="k">ceiling shift at 30% crystallinity</div></div>
+        <div><div class="figure" id="ro1b">+1.0 pts</div><div class="k">ceiling shift at 38% crystallinity</div></div>
+      </div>
+      <p class="rv">Raising surface coverage reaches the same plateau sooner. It does not raise it. Binding governs how fast the enzyme finds accessible chains — not how many chains are accessible. That number is set by chain packing before the enzyme arrives.</p>
+      <p class="rv"><b>And we cannot even design it confidently.</b> AlphaFold2 returned a mean pLDDT of 90.6, which looks excellent — until you read it by domain. The LCC domain is 97.5, but the 15-residue linker is <b>35.5</b>, and across the five models HFBI's closest approach to catalytic Ser131 ranges from 14.3 Å to 4.1 Å. In two of five models it packs against the catalytic Ser/His region.</p>
+    </div>
+  </div>
+
+  <div class="wrap construct" id="construct">
+    <div class="c-bar">
+      <div class="c-seg c-lcc"><span>LCC-ICCG</span><i style="left:50.6%"><b>Ser131</b></i><i style="left:68%"><b>Asp176</b></i><i style="left:80.3%"><b>His208</b></i></div>
+      <div class="c-seg c-link"></div>
+      <div class="c-seg c-hfb"><span>HFBI</span></div>
+    </div>
+    <svg class="c-wires" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M.1 0V10"/><path class="hot" d="M76.4 0V4H40V10"/><path d="M99.9 0V7H66V10"/></svg>
+    <div class="c-vals">
+      <div><div class="figure">97.5</div><div class="k">pLDDT · LCC domain</div></div>
+      <div><div class="figure hot">35.5</div><div class="k">pLDDT · 15-residue linker</div></div>
+      <div><div class="figure">14.3→4.1 Å</div><div class="k">HFBI to Ser131 across models</div></div>
+    </div>
+    <p class="cap">349 aa, LCC-ICCG · linker · HFBI, drawn to scale. The run returned no PAE matrix (<span class="mono">pae: null</span>), so inter-domain reliability rests on model disagreement rather than predicted aligned error. The catalytic triad itself is intact in all five models — Ser OG to His NE2 2.75–2.85 Å.</p>
+  </div>
+
+  <div class="wrap closing">
+    <div class="rule"></div>
+    <div class="closing-grid">
+      <p class="big"><span class="label">Door closed</span>Same ceiling</p>
       <p>Surface binding was never the bottleneck — and a mean pLDDT of 90.6 conceals a linker at 35 and a domain that may or may not be sitting on the active site.</p>
     </div>
   </div>
 </section>
 
+<div class="blend night-ivory" aria-hidden="true"></div>
+
 <!-- 5 · rule-out 2 -->
-<section>
-  <div class="sec-head"><span class="sec-num">05</span><h2>Rule-out 2 — heat and chain mobility</h2></div>
-  <p class="sec-sub">The second intuition is to run hotter, crossing PET's glass transition so chains become mobile. A controlled experiment separates that from simply warming the enzyme: soaking lowered the substrate's bulk T<sub>g</sub> from 74.8 °C to 60.4 °C without changing crystallinity, then all three reactions ran at 68 °C.</p>
-  <div class="ruleout">
-    <div class="card">
-      <div class="numrow">
-        <div><div class="n">4.81</div><div class="l">below T<sub>g</sub> · mM/h</div></div>
-        <div><div class="n">4.56</div><div class="l">near T<sub>g</sub> · mM/h</div></div>
-        <div><div class="n">4.38</div><div class="l">above T<sub>g</sub> · mM/h</div></div>
+<section class="s5 light" id="s5">
+  <div class="wrap">
+    <h2 class="rv"><span class="num">05</span>Rule-out 2 — heat and chain mobility</h2>
+    <p class="lead rv">The second intuition is to run hotter, crossing PET's glass transition so chains become mobile. A controlled experiment separates that from simply warming the enzyme: soaking lowered the substrate's bulk T<sub>g</sub> from 74.8 °C to 60.4 °C without changing crystallinity, then all three reactions ran at 68 °C.</p>
+
+    <div class="heat" id="heat">
+      <div class="h-row"><div class="h-name">below T<sub>g</sub><small>substrate T<sub>g</sub> 74.8 °C</small></div><div class="figure" data-count>4.81</div><div class="h-track"><i style="left:66.33%;width:27.67%"></i><b style="left:80.17%"></b></div></div>
+      <div class="h-row"><div class="h-name">near T<sub>g</sub><small>substrate T<sub>g</sub> 68.9 °C</small></div><div class="figure" data-count>4.56</div><div class="h-track"><i style="left:65.33%;width:21.33%"></i><b style="left:76%"></b></div></div>
+      <div class="h-row"><div class="h-name">above T<sub>g</sub><small>substrate T<sub>g</sub> 60.4 °C</small></div><div class="figure" data-count>4.38</div><div class="h-track"><i style="left:58.67%;width:28.67%"></i><b style="left:73%"></b></div></div>
+      <div class="h-row h-axis"><div></div><div class="k">mM/h</div><div class="h-ticks"><span style="left:0">0</span><span style="left:33.33%">2</span><span style="left:66.67%">4</span><span style="left:100%">6</span></div></div>
+      <p class="cap">Dots are reported rates, bars the reported ± range (0.83, 0.64, 0.86). The shaded band is where all three overlap.</p>
+    </div>
+
+    <div class="closing">
+      <div class="rule"></div>
+      <div class="closing-grid">
+        <p class="big"><span class="label">Door closed</span>No T<sub>g</sub> effect</p>
+        <div>
+          <p>Not significantly different. Crossing the bulk glass transition did not accelerate the reaction, so there is no defensible universal “above-T<sub>g</sub>” rate multiplier. Mobile amorphous fraction predicts rate better than total non-crystalline content — and heat alone does not create it.</p>
+          <p>This also undercuts swelling agents justified purely by lowering T<sub>g</sub>. We keep the lever in the model above, flagged.</p>
+        </div>
       </div>
-      <p style="font-size:14px;color:var(--ink-2);margin:14px 0 0">Not significantly different. Crossing the bulk glass transition did not accelerate the reaction, so there is no defensible universal “above-T<sub>g</sub>” rate multiplier. Mobile amorphous fraction predicts rate better than total non-crystalline content — and heat alone does not create it.</p>
     </div>
-    <div class="finding">
-      <div class="lab">Door closed</div>
-      <div class="big">No T<sub>g</sub> effect</div>
-      <p>This also undercuts swelling agents justified purely by lowering T<sub>g</sub>. We keep the lever in the model above, flagged.</p>
+
+    <div class="worse">
+      <p class="quote rv">Worse: heat actively works against you.</p>
+      <div>
+        <p>On pretreated post-consumer PET, crystallinity climbed to 24.7% after 9 h at 72 °C and hit 37.5% after only 6 h at 75 °C — and conversion at 75 °C was <em>lower</em>, attributed to faster recrystallisation. The substrate degrades as a substrate while you process it.</p>
+        <p class="cap">One honest caveat we keep in view: not every stall is crystallinity. Wild-type LCC on a different feed stalled at 31% after 3 days with crystallinity still at 10%, and adding fresh enzyme restored the original kinetics — that stall was enzyme inactivation. Rising crystallinity in a recovered residue also cannot, by itself, distinguish new crystals from preferential removal of amorphous material.</p>
+      </div>
     </div>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <p style="font-size:14px;color:var(--ink-2);margin:0"><b>Worse: heat actively works against you.</b> On pretreated post-consumer PET, crystallinity climbed to 24.7% after 9 h at 72 °C and hit 37.5% after only 6 h at 75 °C — and conversion at 75 °C was <em>lower</em>, attributed to faster recrystallisation. The substrate degrades as a substrate while you process it.</p>
-    <p style="font-size:13px;color:var(--ink-3);margin:11px 0 0">One honest caveat we keep in view: not every stall is crystallinity. Wild-type LCC on a different feed stalled at 31% after 3 days with crystallinity still at 10%, and adding fresh enzyme restored the original kinetics — that stall was enzyme inactivation. Rising crystallinity in a recovered residue also cannot, by itself, distinguish new crystals from preferential removal of amorphous material.</p>
   </div>
 </section>
+
+<div class="blend ivory-forest" aria-hidden="true"></div>
 
 <!-- 6 · proposal -->
-<section>
-  <div class="sec-head"><span class="sec-num">06</span><h2>What remains</h2></div>
-  <div class="proposal">
-    <h3>Attack the lattice chemically, not mechanically</h3>
-    <p style="font-size:14.5px;color:var(--ink-2);max-width:72ch;margin:0">Both closed doors share a mechanism: they try to move chains. The remaining option does not. Brown-rot fungi degrade wood they cannot physically enter by secreting hydroquinones that cycle Fe³⁺/Fe²⁺ with H₂O₂, generating hydroxyl radicals. A hydroxyl radical is sub-nanometre; a hydrolase is roughly 5 nm. <b>We send in something small enough to go where the enzyme cannot.</b></p>
-    <div class="steps">
-      <div class="step"><div class="sn">STAGE 1</div><div class="st">Chelator-mediated Fenton</div><div class="sd">Biogenic hydroquinones reduce Fe³⁺; radicals create chain scissions inside packed domains.</div></div>
-      <div class="step"><div class="sn">STAGE 2</div><div class="st">Separation</div><div class="sd">Staged in time or space — radicals inactivate the hydrolase, so the steps cannot be simultaneous.</div></div>
-      <div class="step"><div class="sn">STAGE 3</div><div class="st">LCC-ICCG depolymerisation</div><div class="sd">The proven back end, now acting on a substrate with a far larger accessible fraction.</div></div>
-      <div class="step"><div class="sn">TEST</div><div class="st">Falsifiable readout</div><div class="sd">DSC for crystallinity, GPC for chain scission, HPLC for TPA release, across film / flake / textile.</div></div>
+<section class="s6 dark" id="s6">
+  <div class="wrap">
+    <div class="s6-top">
+      <div>
+        <h2 class="rv"><span class="num">06</span>What remains</h2>
+        <p class="statement rv">Attack the lattice chemically, not mechanically</p>
+      </div>
+      <figure class="scale">
+        <canvas id="scale" role="img" aria-label="The hydrolase drawn next to hydroxyl radicals at the same scale. The radicals are more than ten times smaller."></canvas>
+        <figcaption class="cap">The hydrolase and hydroxyl radicals (amber), roughly to scale.</figcaption>
+      </figure>
     </div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="kicker" style="margin-bottom:10px">Why it is worth doing</div>
-    <p style="font-size:14.5px;color:var(--ink-2);margin:0;max-width:72ch">Today the accessible fraction is created by an extruder: melt the plastic, quench it, mill it. A published process model puts that at <b>0.40 kWh/kg</b> for micronisation and <b>0.15 kWh/kg</b> for melt extrusion. A techno-economic analysis estimates that removing mechanical pretreatment altogether would cut process electricity by <b>67%</b>, overall process energy by nearly <b>50%</b>, and the minimum selling price of recovered terephthalic acid by <b>US$0.24/kg</b>.</p>
-    <div class="numrow" style="margin-top:13px">
-      <div><div class="n">0.55 kWh/kg</div><div class="l">extrusion + micronisation</div></div>
-      <div><div class="n">−67%</div><div class="l">process electricity if removed</div></div>
-      <div><div class="n">−$0.24/kg</div><div class="l">TPA minimum selling price</div></div>
+    <div class="s6-body">
+      <p class="rv">Both closed doors share a mechanism: they try to move chains. The remaining option does not. Brown-rot fungi degrade wood they cannot physically enter by secreting hydroquinones that cycle Fe³⁺/Fe²⁺ with H₂O₂, generating hydroxyl radicals. A hydroxyl radical is sub-nanometre; a hydrolase is roughly 5 nm.</p>
+      <p class="quote rv">We send in something small enough to go where the enzyme cannot.</p>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-3);margin:11px 0 0">Moderate confidence — these are model inputs and a counterfactual, not metered plant consumption. A chemical route to accessibility is competing against that energy bill, not against the enzyme.</p>
+    <ol class="steps" id="steps">
+      <li><span class="label">Stage 1</span><h3>Chelator-mediated Fenton</h3><p>Biogenic hydroquinones reduce Fe³⁺; radicals create chain scissions inside packed domains.</p></li>
+      <li><span class="label">Stage 2</span><h3>Separation</h3><p>Staged in time or space — radicals inactivate the hydrolase, so the steps cannot be simultaneous.</p></li>
+      <li><span class="label">Stage 3</span><h3>LCC-ICCG depolymerisation</h3><p>The proven back end, now acting on a substrate with a far larger accessible fraction.</p></li>
+      <li><span class="label">Test</span><h3>Falsifiable readout</h3><p>DSC for crystallinity, GPC for chain scission, HPLC for TPA release, across film / flake / textile.</p></li>
+    </ol>
+    <div class="worth">
+      <div class="worth-text">
+        <h3 class="sub">Why it is worth doing</h3>
+        <p>Today the accessible fraction is created by an extruder: melt the plastic, quench it, mill it. A published process model puts that at <b>0.40 kWh/kg</b> for micronisation and <b>0.15 kWh/kg</b> for melt extrusion. A techno-economic analysis estimates that removing mechanical pretreatment altogether would cut process electricity by <b>67%</b>, overall process energy by nearly <b>50%</b>, and the minimum selling price of recovered terephthalic acid by <b>US$0.24/kg</b>.</p>
+        <p class="cap">Moderate confidence — these are model inputs and a counterfactual, not metered plant consumption. A chemical route to accessibility is competing against that energy bill, not against the enzyme.</p>
+      </div>
+      <div class="worth-nums">
+        <div><div class="figure" data-count>0.55 kWh/kg</div><div class="k">extrusion + micronisation</div></div>
+        <div><div class="figure" data-count>−67%</div><div class="k">process electricity if removed</div></div>
+        <div><div class="figure" data-count>−$0.24/kg</div><div class="k">TPA minimum selling price</div></div>
+      </div>
+    </div>
   </div>
 </section>
+
+<div class="blend forest-ivory" aria-hidden="true"></div>
 
 <!-- 7 · evidence -->
-<section>
-  <div class="sec-head"><span class="sec-num">07</span><h2>Calibration</h2></div>
-  <p class="sec-sub">The model is phenomenological and fitted to reproduce the published conversions below. This is calibration, not validation. Computational predictions are preliminary evidence, not experimental results.</p>
-  <div class="ev-grid">
-    <div class="ev"><div class="n">91.3% / 48 h</div><div class="t">LCC-ICCG on film at 4.2% crystallinity, 65 °C, pH-controlled reactor. Model gives 89%.</div><div class="c">reactor study</div></div>
-    <div class="ev"><div class="n">19.2% / 144 h</div><div class="t">Same enzyme on semicrystalline powder at 32.5–35.7%. Model gives 30% — our largest residual.</div><div class="c">reactor study</div></div>
-    <div class="ev"><div class="n">24.0% / 144 h</div><div class="t">Bottle-production fines at 37.3% crystallinity. Model gives 24%.</div><div class="c">reactor study</div></div>
-    <div class="ev"><div class="n">3× slower</div><div class="t">Raising crystallinity from 8.6% to 12.2% cut the maximum rate threefold at 50 °C. Mobile amorphous fraction predicted rate better than total non-crystalline content.</div><div class="c">LCC-ICCG kinetics</div></div>
-    <div class="ev"><div class="n">22–27%</div><div class="t">Soluble-product release essentially ceased above this crystallinity on annealed disks (~17% for DuraPETase). Assay-specific, not a universal cutoff.</div><div class="c">annealed disk assay</div></div>
-    <div class="ev"><div class="n">90% / 9.3 h</div><div class="t">Tonne-scale benchmark on coloured post-consumer flakes at 72 °C — but only after extrusion and micronisation.</div><div class="c">Tournier et al.</div></div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="kicker" style="margin-bottom:10px">Crystallinity of real articles</div>
-    <div class="numrow" style="grid-template-columns:repeat(4,1fr)">
-      <div><div class="n">4.2%</div><div class="l">nominally amorphous film (DSC)</div></div>
-      <div><div class="n">25–35%</div><div class="l">beverage bottle wall</div></div>
-      <div><div class="n">27–33%</div><div class="l">drawn polyester filament (DSC)</div></div>
-      <div><div class="n">&gt;30%</div><div class="l">heat-crystallised neck finish</div></div>
+<section class="s7 light" id="s7">
+  <div class="wrap">
+    <div class="s7-head">
+      <h2 class="rv"><span class="num">07</span>Calibration</h2>
+      <p class="lead rv">The model is phenomenological and fitted to reproduce the published conversions below. This is calibration, not validation. Computational predictions are preliminary evidence, not experimental results.</p>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-3);margin:11px 0 0">Specimen and design values, not population averages — location within an article matters enormously. The same mapped bottle measured over 25% in the wall and just 1.2% at an ordinary neck finish.</p>
+
+    <div class="cal" id="cal">
+      <div class="legend"><span><i class="dot ring"></i>published</span><span><i class="dot"></i>model</span></div>
+      <div class="cal-row"><div class="figure" data-count>91.3%</div><div class="cal-t"><b>/ 48 h</b> LCC-ICCG on film at 4.2% crystallinity, 65 °C, pH-controlled reactor. Model gives 89%. <span class="src">reactor study</span></div><div class="cal-x"><i class="dot" style="left:89%"></i><i class="dot ring" style="left:91.3%"></i></div></div>
+      <div class="cal-row"><div class="figure" data-count>19.2%</div><div class="cal-t"><b>/ 144 h</b> Same enzyme on semicrystalline powder at 32.5–35.7%. Model gives 30% — our largest residual. <span class="src">reactor study</span></div><div class="cal-x"><i class="ln" style="left:19.2%;width:10.8%"></i><i class="dot" style="left:30%"></i><i class="dot ring" style="left:19.2%"></i></div></div>
+      <div class="cal-row"><div class="figure" data-count>24.0%</div><div class="cal-t"><b>/ 144 h</b> Bottle-production fines at 37.3% crystallinity. Model gives 24%. <span class="src">reactor study</span></div><div class="cal-x"><i class="dot" style="left:24%"></i><i class="dot ring" style="left:24%"></i></div></div>
+      <div class="cal-row cal-axis"><div></div><div></div><div class="h-ticks"><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div></div>
+    </div>
+
+    <div class="evid" id="evid">
+      <div><div class="figure">3× slower</div><p>Raising crystallinity from 8.6% to 12.2% cut the maximum rate threefold at 50 °C. Mobile amorphous fraction predicted rate better than total non-crystalline content. <span class="src">LCC-ICCG kinetics</span></p></div>
+      <div><div class="figure">22–27%</div><p>Soluble-product release essentially ceased above this crystallinity on annealed disks (~17% for DuraPETase). Assay-specific, not a universal cutoff. <span class="src">annealed disk assay</span></p></div>
+      <div><div class="figure">90% / 9.3 h</div><p>Tonne-scale benchmark on coloured post-consumer flakes at 72 °C — but only after extrusion and micronisation. <span class="src">Tournier et al.</span></p></div>
+    </div>
+
+    <div class="real" id="real">
+      <h3 class="sub">Crystallinity of real articles</h3>
+      <div class="real-rows">
+        <div class="real-row"><b>4.2%</b><span>nominally amorphous film (DSC)</span><div class="cal-x"><i class="dot" style="left:8.4%"></i></div></div>
+        <div class="real-row"><b>25–35%</b><span>beverage bottle wall</span><div class="cal-x"><i class="bar" style="left:50%;width:20%"></i></div></div>
+        <div class="real-row"><b>27–33%</b><span>drawn polyester filament (DSC)</span><div class="cal-x"><i class="bar" style="left:54%;width:12%"></i></div></div>
+        <div class="real-row"><b>&gt;30%</b><span>heat-crystallised neck finish</span><div class="cal-x"><i class="bar open" style="left:60%;width:40%"></i></div></div>
+        <div class="real-row cal-axis"><b></b><span></span><div class="h-ticks"><span style="left:0">0%</span><span style="left:50%">25%</span><span style="left:100%">50%</span></div></div>
+      </div>
+      <p class="cap">Specimen and design values, not population averages — location within an article matters enormously. The same mapped bottle measured over 25% in the wall and just 1.2% at an ordinary neck finish.</p>
+    </div>
+
+    <div class="caveat">
+      <h3 class="sub">Limitations</h3>
+      <ul>
+        <li>Rate constants are fitted to three literature endpoints measured on different geometries and feedstocks; absolute times are indicative. The <em>shape</em> and the <em>ceiling</em> are the claims.</li>
+        <li>The powder datapoint is reproduced poorly (30% modelled vs 19.2% reported). Geometry and particle size differ between the calibration experiments and are not modelled.</li>
+        <li>Rigid amorphous fraction is modelled as proportional to crystallinity. Real RAF depends on thermal history.</li>
+        <li>The oxidative route carries a modelled 15% enzyme-activity penalty for radical inactivation, and the 45% lattice-opening figure is an assumption, not a measurement. It is the weakest number here.</li>
+        <li>The swelling lever is retained but contested — see rule-out 2. We do not claim it works.</li>
+        <li>Not every stall is crystallinity. Wild-type LCC stalled at 31% with crystallinity still at 10%, and fresh enzyme restored the kinetics — that was enzyme inactivation. Our model attributes the plateau entirely to accessibility, which will overstate the crystallinity contribution in some systems.</li>
+        <li>Rising crystallinity measured in a recovered residue cannot by itself separate newly formed crystals from preferential removal of amorphous material.</li>
+        <li>Product inhibition, dyes and finishes in textile waste, oxidant supply and solvent recovery costs are not modelled.</li>
+      </ul>
+    </div>
   </div>
 </section>
+</main>
 
-<div class="caveat">
-  <h3>Limitations</h3>
-  <ul>
-    <li>Rate constants are fitted to three literature endpoints measured on different geometries and feedstocks; absolute times are indicative. The <em>shape</em> and the <em>ceiling</em> are the claims.</li>
-    <li>The powder datapoint is reproduced poorly (30% modelled vs 19.2% reported). Geometry and particle size differ between the calibration experiments and are not modelled.</li>
-    <li>Rigid amorphous fraction is modelled as proportional to crystallinity. Real RAF depends on thermal history.</li>
-    <li>The oxidative route carries a modelled 15% enzyme-activity penalty for radical inactivation, and the 45% lattice-opening figure is an assumption, not a measurement. It is the weakest number here.</li>
-    <li>The swelling lever is retained but contested — see rule-out 2. We do not claim it works.</li>
-    <li>Not every stall is crystallinity. Wild-type LCC stalled at 31% with crystallinity still at 10%, and fresh enzyme restored the kinetics — that was enzyme inactivation. Our model attributes the plateau entirely to accessibility, which will overstate the crystallinity contribution in some systems.</li>
-    <li>Rising crystallinity measured in a recovered residue cannot by itself separate newly formed crystals from preferential removal of amorphous material.</li>
-    <li>Product inhibition, dyes and finishes in textile waste, oxidant supply and solvent recovery costs are not modelled.</li>
-  </ul>
-</div>
-
-<footer>
-  Vecura Campus Friends × DKU iGEM Club · BioInnovation Hackathon · 3–4 December 2026 · AB1079<br>
-  Track 02 — Environment &amp; Agriculture · Sequences and structure prediction via Vecura
+<div class="blend ivory-night" aria-hidden="true"></div>
+<footer class="dark">
+  <div class="wrap">
+    Vecura Campus Friends × DKU iGEM Club · BioInnovation Hackathon · 3–4 December 2026 · AB1079<br>
+    Track 02 — Environment &amp; Agriculture · Sequences and structure prediction via Vecura<br>
+    Photographs, the opening animation and the lattice scene are illustrative, not experimental evidence. Enzyme structure: PDB 6THT.
+  </div>
 </footer>
-</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function(){
-"use strict";
-var el=function(id){return document.getElementById(id);};
-var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ================= kinetic model =================
-   Calibrated: k0=0.18, RAF ratio=1.00, cold-crystallisation=0.015/h
-   Targets reproduced: 4.2% Xc -> 89% @48h; 37.3% Xc -> 24% @144h           */
-var K0=0.18, RAF=1.00, RCC0=0.015;
-
-function mafOf(xc,o){
-  var rr = o.maf ? 0.75 : RAF;
-  return Math.max(0.01, 1-(xc/100)*(1+rr));
-}
-function simulate(xc,T,o,tmax,dt){
-  var maf=mafOf(xc,o), A=maf, B=1-maf;
-  var S=(o.fusion?1.9:1)*(o.oxid?0.85:1);
-  if(o.oxid){ var mv=B*0.45; B-=mv; A+=mv; }
-  var arr=Math.exp((45000/8.314)*(1/338.15-1/(T+273.15)));
-  var E=arr/(1+Math.exp((T-84)/2.5));
-  var rcc=RCC0/(1+Math.exp(-(T-68)/5));
-  var k=K0*E*S*Math.pow(maf,0.6);
-  var pts=[{t:0,c:0}], n=Math.round(tmax/dt);
-  for(var i=1;i<=n;i++){
-    var dA=k*A, cr=rcc*A;
-    A+=(-dA-cr)*dt; B+=cr*dt; if(A<0)A=0;
-    pts.push({t:i*dt,c:Math.min(1,Math.max(0,1-(A+B)))});
-  }
-  return pts;
-}
-function ceilingOf(xc,T,o){var p=simulate(xc,T,o,300,0.2);return p[p.length-1].c;}
-function at(pts,t){var i=Math.round(t/(pts[1].t-pts[0].t));return pts[Math.min(i,pts.length-1)].c;}
-
-var st={xc:32,T:72,fusion:false,maf:false,oxid:false};
-
-/* ================= chart ================= */
-var chart=el("chart"), cx=chart.getContext("2d");
-function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-function fit(cv,ctx){
-  var r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1;
-  cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));
-  ctx.setTransform(d,0,0,d,0,0);return {w:r.width,h:r.height};
-}
-var TMAX=72;
-function drawChart(cur,base,ceil){
-  var s=fit(chart,cx),w=s.w,h=s.h,L=46,R=14,Tp=14,B=30,pw=w-L-R,ph=h-Tp-B;
-  cx.clearRect(0,0,w,h);
-  var ink3=css("--ink-3"),line=css("--line"),acc=css("--accent"),cl=css("--ceiling");
-  var X=function(t){return L+(t/TMAX)*pw;},Y=function(c){return Tp+ph-c*ph;};
-  cx.font='11px "IBM Plex Mono",monospace';cx.strokeStyle=line;cx.lineWidth=1;
-  for(var g=0;g<=100;g+=25){var y=Y(g/100);
-    cx.beginPath();cx.moveTo(L,y);cx.lineTo(L+pw,y);cx.stroke();
-    cx.fillStyle=ink3;cx.textAlign="right";cx.textBaseline="middle";cx.fillText(g+"%",L-8,y);}
-  cx.textAlign="center";cx.textBaseline="top";
-  for(var t=0;t<=TMAX;t+=12){cx.fillStyle=ink3;cx.fillText(t+" h",X(t),Tp+ph+8);}
-  cx.save();cx.setLineDash([2,4]);cx.strokeStyle=cl;cx.lineWidth=1.5;
-  cx.beginPath();cx.moveTo(L,Y(ceil));cx.lineTo(L+pw,Y(ceil));cx.stroke();cx.restore();
-  cx.save();cx.setLineDash([5,4]);cx.strokeStyle=ink3;cx.lineWidth=1.8;cx.beginPath();
-  for(var i=0;i<base.length;i+=4){var p=base[i];i?cx.lineTo(X(p.t),Y(p.c)):cx.moveTo(X(p.t),Y(p.c));}
-  cx.stroke();cx.restore();
-  var gr=cx.createLinearGradient(0,Tp,0,Tp+ph);gr.addColorStop(0,acc+"33");gr.addColorStop(1,acc+"05");
-  cx.beginPath();
-  for(var j=0;j<cur.length;j+=4){var q=cur[j];j?cx.lineTo(X(q.t),Y(q.c)):cx.moveTo(X(q.t),Y(q.c));}
-  cx.lineTo(X(TMAX),Y(0));cx.lineTo(X(0),Y(0));cx.closePath();cx.fillStyle=gr;cx.fill();
-  cx.beginPath();
-  for(var m=0;m<cur.length;m+=4){var v=cur[m];m?cx.lineTo(X(v.t),Y(v.c)):cx.moveTo(X(v.t),Y(v.c));}
-  cx.strokeStyle=acc;cx.lineWidth=2.6;cx.lineJoin="round";cx.stroke();
-  var e=cur[cur.length-1];cx.beginPath();cx.arc(X(e.t),Y(e.c),4,0,6.284);cx.fillStyle=acc;cx.fill();
-  cx.fillStyle=cl;cx.textAlign="left";cx.textBaseline="bottom";
-  cx.font='600 10.5px "IBM Plex Mono",monospace';
-  cx.fillText("ceiling "+Math.round(ceil*100)+"%",L+6,Y(ceil)-5);
-}
-
-/* ================= three.js lattice ================= */
-var scene,cam,ren,grp,enz,sceneOK=false,particles=[],clock0=Date.now();
-function initScene(){
-  var cv=el("scene");
-  if(typeof THREE==="undefined")return;
-  try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
-  ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  scene=new THREE.Scene();
-  cam=new THREE.PerspectiveCamera(42,2,0.1,100);
-  cam.position.set(0,2.6,15);cam.lookAt(0,0,0);
-  scene.add(new THREE.AmbientLight(0xffffff,0.72));
-  var d=new THREE.DirectionalLight(0xffffff,0.72);d.position.set(5,9,7);scene.add(d);
-  var d2=new THREE.DirectionalLight(0xffffff,0.3);d2.position.set(-6,3,-4);scene.add(d2);
-  grp=new THREE.Group();scene.add(grp);
-  enz=new THREE.Group();
-  var body=new THREE.Mesh(new THREE.SphereGeometry(0.62,24,18),
-    new THREE.MeshStandardMaterial({color:0x8f98a8,roughness:0.5,metalness:0.1}));
-  enz.add(body);
-  var cleft=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.1,10,22),
-    new THREE.MeshStandardMaterial({color:0x5b6472,roughness:0.6}));
-  cleft.position.set(0,-0.46,0);cleft.rotation.x=Math.PI/2;enz.add(cleft);
-  scene.add(enz);
-  sceneOK=true;resizeScene();build(st.xc);animate();
-}
-function resizeScene(){
-  if(!sceneOK)return;var cv=el("scene"),r=cv.getBoundingClientRect();
-  if(r.width<2)return;
-  ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();
-}
-var cols=[];
-function build(xc){
-  if(!sceneOK)return;
-  while(grp.children.length){var c=grp.children.pop();if(c.geometry)c.geometry.dispose();if(c.material)c.material.dispose();}
-  cols=[];
-  var N=34,span=13,rows=3;
-  var nCry=Math.round(N*xc/100),seed=11;
-  function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
-  var isC=new Array(N);for(var i=0;i<N;i++)isC[i]=false;
-  var placed=0,guard=0;
-  while(placed<nCry&&guard++<300){
-    var len=2+Math.floor(rnd()*3),s=Math.floor(rnd()*(N-len));
-    for(var k=s;k<s+len&&placed<nCry;k++){if(!isC[k]){isC[k]=true;placed++;}}
-  }
-  var matC=new THREE.MeshStandardMaterial({color:0xb4621a,roughness:0.42,metalness:0.05});
-  var matA=new THREE.MeshStandardMaterial({color:0x1aa189,roughness:0.55,metalness:0.02});
-  for(i=0;i<N;i++){
-    var x=-span/2+(i/(N-1))*span;
-    cols.push({x:x,c:isC[i]});
-    for(var r2=0;r2<rows;r2++){
-      var z=-1.4+r2*1.4, mesh;
-      if(isC[i]){
-        mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,5.4,8),matC);
-        mesh.position.set(x,0,z);
-      }else{
-        var pts=[];
-        for(var p=0;p<=7;p++){
-          var yy=-2.7+(p/7)*5.4;
-          pts.push(new THREE.Vector3(x+Math.sin(p*1.5+i)*0.22,yy,z+Math.cos(p*1.3+i*0.7)*0.22));
-        }
-        var curve=new THREE.CatmullRomCurve3(pts);
-        mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,22,0.1,7,false),matA);
-      }
-      grp.add(mesh);
-    }
-  }
-  el("sceneTag").textContent=xc+"% crystalline";
-}
-var pGeo,pMat;
-function spawnMonomer(x){
-  if(!pGeo){pGeo=new THREE.SphereGeometry(0.13,10,8);
-    pMat=new THREE.MeshStandardMaterial({color:0x1aa189,roughness:0.4,transparent:true});}
-  var m=new THREE.Mesh(pGeo,pMat.clone());
-  m.position.set(x,2.8,0);scene.add(m);
-  particles.push({m:m,life:0});
-}
-function animate(){
-  if(!sceneOK)return;
-  requestAnimationFrame(animate);
-  var t=(Date.now()-clock0)/1000;
-  grp.rotation.y=Math.sin(t*0.16)*0.28;
-  if(enz&&cols.length){
-    var span=13;
-    var ex=Math.sin(t*0.42)*(span/2-0.6);
-    var nearest=cols[0],bd=1e9;
-    for(var i=0;i<cols.length;i++){var dd=Math.abs(cols[i].x-ex);if(dd<bd){bd=dd;nearest=cols[i];}}
-    var blocked=nearest.c;
-    var dip=blocked?0.42+Math.abs(Math.sin(t*5))*0.1:(0.05+Math.abs(Math.sin(t*3.1))*0.04);
-    enz.position.set(ex,3.05+dip,0.7);
-    enz.rotation.z=Math.sin(t*0.42)*0.25;
-    enz.children[0].material.color.setHex(blocked?0xa8544a:0x8f98a8);
-    if(!blocked&&Math.random()<0.035)spawnMonomer(ex);
-  }
-  for(var p=particles.length-1;p>=0;p--){
-    var q=particles[p];q.life+=0.016;
-    q.m.position.y+=0.035;q.m.position.x+=0.006;
-    q.m.material.opacity=Math.max(0,1-q.life/1.6);
-    if(q.life>1.6){scene.remove(q.m);q.m.material.dispose();particles.splice(p,1);}
-  }
-  ren.render(scene,cam);
-}
-
-/* ================= render ================= */
-function render(){
-  var o={fusion:st.fusion,maf:st.maf,oxid:st.oxid},none={fusion:false,maf:false,oxid:false};
-  var cur=simulate(st.xc,st.T,o,TMAX,0.05), base=simulate(st.xc,st.T,none,TMAX,0.05);
-  var ceil=ceilingOf(st.xc,st.T,o), cb=ceilingOf(st.xc,st.T,none);
-  drawChart(cur,base,ceil);
-  el("s24").textContent=Math.round(at(cur,24)*100)+"%";
-  el("s72").textContent=Math.round(at(cur,72)*100)+"%";
-  el("sceil").textContent=Math.round(ceil*100)+"%";
-  var d=Math.round((ceil-cb)*10)/10;
-  el("sdelta").textContent=(d>0?"+":"")+d.toFixed(1)+" pts";
-
-  var v=el("verdict"),any=st.fusion||st.maf||st.oxid,txt,cls="";
-  if(!any){
-    if(st.xc<=8) txt="<b>This is the published benchmark.</b> Amorphous PET at "+Math.round(ceil*100)+"% conversion — the state of the art, and only reachable after an extruder has melted and ground the plastic first.",cls="good";
-    else txt="<b>Conversion stops at "+Math.round(ceil*100)+"%.</b> The rest is crystalline, plus the rigid amorphous layer pinned against it. No amount of enzyme reaches it.",cls="block";
-  }else if(st.oxid){
-    txt="<b>The ceiling moved "+(d>0?"+"+d.toFixed(1):d.toFixed(1))+" points.</b> Radical chemistry creates chain scissions inside packed domains — small enough to enter where a 5 nm enzyme cannot. The only lever here that changes what is reachable.";cls="good";
-  }else if(st.fusion&&!st.maf){
-    txt="<b>The ceiling barely moved — "+(d>0?"+"+d.toFixed(1):d.toFixed(1))+" points.</b> Better binding reaches the same accessible chains sooner. It does not create new ones. This is rule-out 1.";cls="block";
-  }else{
-    txt="<b>Ceiling "+(d>0?"+"+d.toFixed(1):d.toFixed(1))+" points.</b> Converting rigid amorphous into mobile amorphous would help — but the controlled T<sub>g</sub> experiment in rule-out 2 found no rate gain from this mechanism. Treat as unproven.";cls="block";
-  }
-  v.innerHTML=txt;v.className="verdict "+cls;
-
-  var r1=ceilingOf(30,72,{fusion:true})-ceilingOf(30,72,{});
-  var r2=ceilingOf(38,72,{fusion:true})-ceilingOf(38,72,{});
-  el("ro1a").textContent="+"+(r1*100).toFixed(1)+" pts";
-  el("ro1b").textContent="+"+(r2*100).toFixed(1)+" pts";
-}
-function sync(){
-  el("xcv").textContent=st.xc+"%";el("tv").textContent=st.T+" °C";
-  el("tg-fusion").dataset.on=st.fusion?"1":"0";
-  el("tg-maf").dataset.on=st.maf?"1":"0";
-  el("tg-oxid").dataset.on=st.oxid?"1":"0";
-  render();
-}
-el("xc").addEventListener("input",function(e){st.xc=+e.target.value;el("xc").value=st.xc;build(st.xc);sync();});
-el("temp").addEventListener("input",function(e){st.T=+e.target.value;sync();});
-["fusion","maf","oxid"].forEach(function(id){
-  el(id).addEventListener("change",function(e){st[id]=e.target.checked;sync();});
-});
-Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(b){
-  b.addEventListener("click",function(){st.xc=+b.dataset.xc;el("xc").value=st.xc;build(st.xc);sync();});
-});
-var raf2;
-window.addEventListener("resize",function(){
-  cancelAnimationFrame(raf2);
-  raf2=requestAnimationFrame(function(){resizeScene();render();});
-});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
-initScene();
-sync();
-})();
-</script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/lcc-6tht.js"></script>
+<script src="assets/bales-points.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
