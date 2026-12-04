@@ -1,0 +1,9 @@
+node,input,result
+UniProt,G9BY57,Leaf-branch compost cutinase (LCC)
+UniProt,P52754,Class II hydrophobin 1 (HFBI) Trichoderma reesei
+UniProt,A0A0K8P6T7,Poly(ethylene terephthalate) hydrolase (IsPETase) Pseudideonella sakaiensis
+UniProt,O34918,Expansin-YoaJ Bacillus subtilis 168
+RCSB,G9BY57,PDB 6THT 1.14 A X-ray
+RCSB,P52754,PDB 2FZ6 2.10 A X-ray
+OpenMM minimisation,6THT,"initial 8670.6 kJ/mol -> final -29971.8 kJ/mol"
+OpenMM minimisation,2FZ6,"initial 36741.4 kJ/mol -> final -25710.5 kJ/mol"

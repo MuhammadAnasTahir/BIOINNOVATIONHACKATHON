@@ -332,9 +332,54 @@
     </div>
   </div>
 </section>
-</main>
 
 <div class="blend ivory-night" aria-hidden="true"></div>
+
+<!-- 8 · reproduce -->
+<section class="s8 dark" id="s8">
+  <div class="wrap">
+    <div class="s8-head">
+      <h2 class="rv"><span class="num">08</span>Run it yourself</h2>
+      <p class="lead rv">The computational part of this work is one Vecura workflow: ten nodes, 72 seconds, no manual steps. Import the file, press run, and compare with the results below.</p>
+    </div>
+
+    <div class="wf rv" id="wf"><div class="wf-lane"><div class="wf-l mono">Lane 1 · cutinase</div><div class="wf-row"><div class="wf-n"><b>UniProt</b><span>G9BY57 · LCC</span></div><i class="wf-a"></i><div class="wf-n"><b>RCSB</b><span>6THT · 1.14 Å</span></div><i class="wf-a"></i><div class="wf-n"><b>PDBFixer</b><span>pH 7, add atoms</span></div><i class="wf-a"></i><div class="wf-n"><b>OpenMM</b><span>minimise</span></div></div></div><div class="wf-lane"><div class="wf-l mono">Lane 2 · binding module</div><div class="wf-row"><div class="wf-n"><b>UniProt</b><span>P52754 · HFBI</span></div><i class="wf-a"></i><div class="wf-n"><b>RCSB</b><span>2FZ6 · 2.10 Å</span></div><i class="wf-a"></i><div class="wf-n"><b>PDBFixer</b><span>pH 7, add atoms</span></div><i class="wf-a"></i><div class="wf-n"><b>OpenMM</b><span>minimise</span></div></div></div><div class="wf-lane"><div class="wf-l mono">Lane 3 · sequence checks</div><div class="wf-row"><div class="wf-n"><b>UniProt</b><span>A0A0K8P6T7 · IsPETase</span></div><i class="wf-a"></i><div class="wf-n"><b>UniProt</b><span>O34918 · expansin YoaJ</span></div><i class="wf-a"></i><div class="wf-n wf-vee"><b>Vee · AlphaFold2</b><span>LCC-ICCG + (GGGGS)<sub>3</sub> + HFBI · 349 aa · outside the canvas</span></div></div></div></div>
+
+    <div class="evid wf-fig">
+      <div><div class="figure">10 / 10</div><p>nodes completed in one run, <b>72 seconds</b>.</p></div>
+      <div><div class="figure">4 of 4</div><p>accessions resolved in UniProt, including the cutinase, the hydrophobin, IsPETase and the expansin.</p></div>
+      <div><div class="figure">1.14 Å</div><p>LCC structure 6THT; HFBI comes back as 2FZ6 at 2.10 Å.</p></div>
+    </div>
+
+    <div class="wf-tbl rv" id="wft"><div class="wf-r"><b class="mono">G9BY57</b><span>Leaf-branch compost cutinase (LCC)</span><span class="src">UniProt</span></div><div class="wf-r"><b class="mono">P52754</b><span>Class II hydrophobin 1 (HFBI), <i>Trichoderma reesei</i></span><span class="src">UniProt</span></div><div class="wf-r"><b class="mono">A0A0K8P6T7</b><span>Poly(ethylene terephthalate) hydrolase (IsPETase)</span><span class="src">UniProt</span></div><div class="wf-r"><b class="mono">O34918</b><span>Expansin-YoaJ, <i>Bacillus subtilis</i> 168</span><span class="src">UniProt</span></div><div class="wf-r"><b class="mono">6THT</b><span>1.14 Å X-ray, minimised from +8,671 to −29,972 kJ/mol</span><span class="src">RCSB · OpenMM</span></div><div class="wf-r"><b class="mono">2FZ6</b><span>2.10 Å X-ray, minimised from +36,741 to −25,710 kJ/mol</span><span class="src">RCSB · OpenMM</span></div></div>
+
+    <ol class="steps" id="wfs">
+      <li><h3>Import</h3><p>Vecura, Workflows, open any workflow, More actions, Import JSON, choose the file below.</p></li>
+      <li><h3>Run</h3><p>Execute workflow. Nothing pauses for a choice.</p></li>
+      <li><h3>Compare</h3><p>Match your outputs with the results file. Minimisation energies can differ slightly between runs.</p></li>
+      <li><h3>Fuse</h3><p>Give the fusion FASTA to Vee and ask for AlphaFold2, 5 models, as in the README. This is the one step that is not a canvas node.</p></li>
+    </ol>
+
+    <div class="wf-dl rv">
+      <a class="wf-b" href="assets/workflow/crystallinity_barrier_workflow.json" download>Workflow JSON <span>import into Vecura</span></a>
+      <a class="wf-b" href="assets/workflow/fusion_sequences.fasta" download>Fusion FASTA <span>349 aa, plus parts</span></a>
+      <a class="wf-b" href="assets/workflow/results_vecura_run_a64be70a.csv" download>Run results <span>CSV</span></a>
+      <a class="wf-b" href="assets/workflow/README.md" download>README <span>steps and AlphaFold2 request</span></a>
+    </div>
+
+    <div class="caveat">
+      <h3 class="sub">What this does not show</h3>
+      <ul>
+        <li>It verifies sequences and structures. It does not show that a Fenton pre-attack opens crystalline PET; that is the experiment on the previous page.</li>
+        <li>Minimisation energies show the structures relax cleanly. They are not stability, binding or activity evidence.</li>
+        <li>AlphaFold2 runs through Vee, not a canvas node, and its inter-domain placement stays unreliable (see rule-out 1).</li>
+        <li>The kinetic model and the literature pass are not Vecura nodes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer class="dark">
   <div class="wrap">
     Vecura Campus Friends × DKU iGEM Club · BioInnovation Hackathon · 3–4 December 2026 · AB1079<br>

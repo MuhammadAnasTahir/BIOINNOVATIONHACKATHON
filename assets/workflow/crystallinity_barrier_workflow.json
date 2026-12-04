@@ -1,0 +1,610 @@
+{
+  "version": "1.0",
+  "workflowName": "Crystallinity Barrier: sequences and structures",
+  "nodes": [
+    {
+      "id": "665356be-29f3-4f28-bfee-ca72da386404",
+      "type": "module",
+      "module_id": "target-mapping",
+      "model_id": "uniprot",
+      "inputs": {},
+      "config": {
+        "max_results": 1,
+        "query": "G9BY57",
+        "require_human_review": false
+      },
+      "position": {
+        "x": 165,
+        "y": 100
+      },
+      "data": {
+        "color": "cyan",
+        "icon": "globe",
+        "inputs": [],
+        "label": "LCC sequence (G9BY57)",
+        "nodeType": "target-mapping",
+        "outputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          },
+          {
+            "id": "sequences",
+            "name": "Sequences",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "SEQUENCE",
+            "providedStandardType": "SEQUENCE"
+          }
+        ],
+        "outputStandardTypes": [
+          "SEQUENCE",
+          "TARGET"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "7c6124b5-e83d-4c1f-8687-500d97cda605",
+      "type": "module",
+      "module_id": "structure-acquisition",
+      "model_id": "rcsb",
+      "inputs": {
+        "targets": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "665356be-29f3-4f28-bfee-ca72da386404",
+            "outputPath": "targets",
+            "displayLabel": "LCC sequence (G9BY57)"
+          }
+        ]
+      },
+      "config": {
+        "include_alphafold_fallback": false,
+        "preferred_pdb_id": "6THT",
+        "max_candidates": 1,
+        "require_human_review": false
+      },
+      "position": {
+        "x": 360,
+        "y": 100
+      },
+      "data": {
+        "color": "blue",
+        "icon": "database",
+        "inputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          }
+        ],
+        "label": "LCC structure (6THT)",
+        "nodeType": "structure-acquisition",
+        "outputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "f86ca4c5-b046-4a05-acd6-09c8fb007e5c",
+      "type": "module",
+      "module_id": "structure-preparation",
+      "model_id": "pdbfixer",
+      "inputs": {
+        "structures": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "7c6124b5-e83d-4c1f-8687-500d97cda605",
+            "outputPath": "structures",
+            "displayLabel": "LCC structure (6THT)"
+          }
+        ]
+      },
+      "config": {
+        "add_atoms": "all",
+        "add_missing_residues": false,
+        "ionic_strength": 0,
+        "keep_heterogens": "none",
+        "negative_ion": "Cl-",
+        "ph": 7,
+        "positive_ion": "Na+",
+        "replace_nonstandard": false
+      },
+      "position": {
+        "x": 555,
+        "y": 100
+      },
+      "data": {
+        "color": "sky",
+        "icon": "tool",
+        "inputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "label": "Prepare LCC structure",
+        "nodeType": "structure-preparation",
+        "outputs": [
+          {
+            "id": "prepared_structures",
+            "name": "Prepared Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "0afe0da2-b3fe-4268-b570-bd7cb8b7a068",
+      "type": "module",
+      "module_id": "structure-validation",
+      "model_id": "openmm",
+      "inputs": {
+        "structures": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "f86ca4c5-b046-4a05-acd6-09c8fb007e5c",
+            "outputPath": "prepared_structures",
+            "displayLabel": "Prepare LCC structure"
+          }
+        ]
+      },
+      "config": {},
+      "position": {
+        "x": 750,
+        "y": 100
+      },
+      "data": {
+        "color": "emerald",
+        "icon": "badge-check",
+        "inputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "label": "Validate LCC structure",
+        "nodeType": "structure-validation",
+        "outputs": [
+          {
+            "id": "validated_structures",
+            "name": "Validated Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "dcfee764-f84c-402f-bb3b-837230fa929e",
+      "type": "module",
+      "module_id": "target-mapping",
+      "model_id": "uniprot",
+      "inputs": {},
+      "config": {
+        "max_results": 1,
+        "query": "P52754",
+        "require_human_review": false
+      },
+      "position": {
+        "x": 165,
+        "y": 300
+      },
+      "data": {
+        "color": "cyan",
+        "icon": "globe",
+        "inputs": [],
+        "label": "HFBI sequence (P52754)",
+        "nodeType": "target-mapping",
+        "outputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          },
+          {
+            "id": "sequences",
+            "name": "Sequences",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "SEQUENCE",
+            "providedStandardType": "SEQUENCE"
+          }
+        ],
+        "outputStandardTypes": [
+          "SEQUENCE",
+          "TARGET"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "bd3418b8-67ec-49ec-8cfd-51bec47781d3",
+      "type": "module",
+      "module_id": "structure-acquisition",
+      "model_id": "rcsb",
+      "inputs": {
+        "targets": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "dcfee764-f84c-402f-bb3b-837230fa929e",
+            "outputPath": "targets",
+            "displayLabel": "HFBI sequence (P52754)"
+          }
+        ]
+      },
+      "config": {
+        "include_alphafold_fallback": true,
+        "preferred_pdb_id": "",
+        "max_candidates": 1,
+        "require_human_review": false
+      },
+      "position": {
+        "x": 360,
+        "y": 300
+      },
+      "data": {
+        "color": "blue",
+        "icon": "database",
+        "inputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          }
+        ],
+        "label": "HFBI structure",
+        "nodeType": "structure-acquisition",
+        "outputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8",
+      "type": "module",
+      "module_id": "structure-preparation",
+      "model_id": "pdbfixer",
+      "inputs": {
+        "structures": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "bd3418b8-67ec-49ec-8cfd-51bec47781d3",
+            "outputPath": "structures",
+            "displayLabel": "HFBI structure"
+          }
+        ]
+      },
+      "config": {
+        "add_atoms": "all",
+        "add_missing_residues": false,
+        "ionic_strength": 0,
+        "keep_heterogens": "none",
+        "negative_ion": "Cl-",
+        "ph": 7,
+        "positive_ion": "Na+",
+        "replace_nonstandard": false
+      },
+      "position": {
+        "x": 555,
+        "y": 300
+      },
+      "data": {
+        "color": "sky",
+        "icon": "tool",
+        "inputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "label": "Prepare HFBI structure",
+        "nodeType": "structure-preparation",
+        "outputs": [
+          {
+            "id": "prepared_structures",
+            "name": "Prepared Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "1fb8a5c4-557e-40b5-a67f-8b12843248db",
+      "type": "module",
+      "module_id": "structure-validation",
+      "model_id": "openmm",
+      "inputs": {
+        "structures": [
+          {
+            "type": "mapping",
+            "sourceNodeId": "7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8",
+            "outputPath": "prepared_structures",
+            "displayLabel": "Prepare HFBI structure"
+          }
+        ]
+      },
+      "config": {},
+      "position": {
+        "x": 750,
+        "y": 300
+      },
+      "data": {
+        "color": "emerald",
+        "icon": "badge-check",
+        "inputs": [
+          {
+            "id": "structures",
+            "name": "Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "label": "Validate HFBI structure",
+        "nodeType": "structure-validation",
+        "outputs": [
+          {
+            "id": "validated_structures",
+            "name": "Validated Structures",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "PROTEIN_STRUCTURE",
+            "providedStandardType": "PROTEIN_STRUCTURE"
+          }
+        ],
+        "outputStandardTypes": [
+          "PROTEIN_STRUCTURE"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "ea79e411-357f-4197-92b5-301f28a6a4a5",
+      "type": "module",
+      "module_id": "target-mapping",
+      "model_id": "uniprot",
+      "inputs": {},
+      "config": {
+        "max_results": 1,
+        "query": "A0A0K8P6T7",
+        "require_human_review": false
+      },
+      "position": {
+        "x": 165,
+        "y": 500
+      },
+      "data": {
+        "color": "cyan",
+        "icon": "globe",
+        "inputs": [],
+        "label": "Sequence check (A0A0K8P6T7)",
+        "nodeType": "target-mapping",
+        "outputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          },
+          {
+            "id": "sequences",
+            "name": "Sequences",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "SEQUENCE",
+            "providedStandardType": "SEQUENCE"
+          }
+        ],
+        "outputStandardTypes": [
+          "SEQUENCE",
+          "TARGET"
+        ],
+        "status": "idle"
+      }
+    },
+    {
+      "id": "665238c1-c210-4986-9841-14d4e031e368",
+      "type": "module",
+      "module_id": "target-mapping",
+      "model_id": "uniprot",
+      "inputs": {},
+      "config": {
+        "max_results": 1,
+        "query": "O34918",
+        "require_human_review": false
+      },
+      "position": {
+        "x": 165,
+        "y": 650
+      },
+      "data": {
+        "color": "cyan",
+        "icon": "globe",
+        "inputs": [],
+        "label": "Sequence check (O34918)",
+        "nodeType": "target-mapping",
+        "outputs": [
+          {
+            "id": "targets",
+            "name": "Targets",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "TARGET",
+            "providedStandardType": "TARGET"
+          },
+          {
+            "id": "sequences",
+            "name": "Sequences",
+            "type": "array",
+            "required": true,
+            "expectedStandardType": "SEQUENCE",
+            "providedStandardType": "SEQUENCE"
+          }
+        ],
+        "outputStandardTypes": [
+          "SEQUENCE",
+          "TARGET"
+        ],
+        "status": "idle"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e665356be-29f3-4f28-bfee-ca72da386404-7c6124b5-e83d-4c1f-8687-500d97cda605",
+      "source": "665356be-29f3-4f28-bfee-ca72da386404",
+      "target": "7c6124b5-e83d-4c1f-8687-500d97cda605",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "targets",
+      "target_port": "targets",
+      "data": {
+        "source_port": "targets",
+        "target_port": "targets"
+      }
+    },
+    {
+      "id": "e7c6124b5-e83d-4c1f-8687-500d97cda605-f86ca4c5-b046-4a05-acd6-09c8fb007e5c",
+      "source": "7c6124b5-e83d-4c1f-8687-500d97cda605",
+      "target": "f86ca4c5-b046-4a05-acd6-09c8fb007e5c",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "structures",
+      "target_port": "structures",
+      "data": {
+        "source_port": "structures",
+        "target_port": "structures"
+      }
+    },
+    {
+      "id": "ef86ca4c5-b046-4a05-acd6-09c8fb007e5c-0afe0da2-b3fe-4268-b570-bd7cb8b7a068",
+      "source": "f86ca4c5-b046-4a05-acd6-09c8fb007e5c",
+      "target": "0afe0da2-b3fe-4268-b570-bd7cb8b7a068",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "prepared_structures",
+      "target_port": "structures",
+      "data": {
+        "source_port": "prepared_structures",
+        "target_port": "structures"
+      }
+    },
+    {
+      "id": "edcfee764-f84c-402f-bb3b-837230fa929e-bd3418b8-67ec-49ec-8cfd-51bec47781d3",
+      "source": "dcfee764-f84c-402f-bb3b-837230fa929e",
+      "target": "bd3418b8-67ec-49ec-8cfd-51bec47781d3",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "targets",
+      "target_port": "targets",
+      "data": {
+        "source_port": "targets",
+        "target_port": "targets"
+      }
+    },
+    {
+      "id": "ebd3418b8-67ec-49ec-8cfd-51bec47781d3-7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8",
+      "source": "bd3418b8-67ec-49ec-8cfd-51bec47781d3",
+      "target": "7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "structures",
+      "target_port": "structures",
+      "data": {
+        "source_port": "structures",
+        "target_port": "structures"
+      }
+    },
+    {
+      "id": "e7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8-1fb8a5c4-557e-40b5-a67f-8b12843248db",
+      "source": "7d5a9bc9-3b41-41d6-83c5-cdf04ac83af8",
+      "target": "1fb8a5c4-557e-40b5-a67f-8b12843248db",
+      "type": "custom",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "source_port": "prepared_structures",
+      "target_port": "structures",
+      "data": {
+        "source_port": "prepared_structures",
+        "target_port": "structures"
+      }
+    }
+  ]
+}

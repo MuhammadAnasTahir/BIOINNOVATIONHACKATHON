@@ -299,3 +299,29 @@ footer .wrap{color:var(--fg3)}
    which otherwise stalls the first scroll into chapter 05. */
 .hero-stage::before,.hero-stage::after{content:"";position:absolute;inset:auto auto 4px 4px;width:18px;height:18px;border-radius:50%;background:#08120e;box-shadow:0 0 0 3px #07110d;z-index:1}
 .hero-stage::after{left:30px;background:none;box-shadow:inset 0 0 0 2px #08120e}
+
+/* 8 · reproduce: the Vecura workflow */
+.s8{background:var(--night);padding:clamp(20px,5vh,60px) 0 clamp(60px,10vh,120px)}
+.s8-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px var(--gap);align-items:end}
+.wf{margin-top:clamp(40px,7vh,76px)}
+.wf-lane{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;border-top:1px solid var(--rule);padding:20px 0}
+.wf-l{font-size:13px;color:var(--fg3)}
+.wf-row{display:flex;align-items:stretch;gap:0}
+.wf-n{flex:1 1 0;min-width:0;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:rgba(16,35,29,.5)}
+.wf-n b{display:block;font:500 14px/1.3 var(--mono);color:var(--fg)}
+.wf-n span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--fg2)}
+.wf-vee{flex:2 1 0;border-style:dashed;border-color:var(--hot)}
+.wf-a{flex:0 0 28px;align-self:center;height:1px;background:var(--fg3);position:relative}
+.wf-a::after{content:"";position:absolute;right:0;top:-4px;border-left:7px solid var(--fg3);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.wf-fig{margin-top:clamp(56px,10vh,110px)}
+.wf-tbl{margin-top:clamp(48px,8vh,90px)}
+.wf-r{display:grid;grid-template-columns:200px minmax(0,1fr) 180px;gap:28px;align-items:baseline;border-top:1px solid var(--rule);padding:14px 0}
+.wf-r:last-child{border-bottom:1px solid var(--rule)}
+.wf-r b{font-weight:500;color:var(--fg)}
+.wf-r span{font-size:16px;color:var(--fg2)}
+.wf-dl{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(40px,7vh,76px)}
+.wf-b{display:flex;flex-direction:column;gap:4px;min-width:220px;padding:16px 20px;border:1px solid var(--hot);border-radius:4px;color:var(--fg);text-decoration:none;font:500 15px/1.3 var(--mono)}
+.wf-b span{font:400 13px/1.4 var(--sans);color:var(--fg3)}
+.wf-b:hover{background:rgba(221,156,90,.12)}
+@media(max-width:1000px){.s8-head{grid-template-columns:minmax(0,1fr)}.wf-lane,.wf-r{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:700px){.wf-row{flex-direction:column;gap:8px}.wf-a{display:none}}
