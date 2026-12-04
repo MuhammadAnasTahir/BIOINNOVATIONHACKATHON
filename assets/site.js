@@ -607,3 +607,28 @@ sync();
 if(motion)initMotion();
 initHero();initLattice();initProtein();initScale();
 })();
+
+/* Section 08 downloads: save the file without navigating away, so the page
+   (and its scroll/reveal state) is never torn down by a JSON/CSV/MD view. */
+(function () {
+  document.querySelectorAll('a.wf-b[download]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = a.getAttribute('href');
+      var name = url.split('/').pop();
+      function save(href) {
+        var t = document.createElement('a');
+        t.href = href; t.download = name; t.style.display = 'none';
+        document.body.appendChild(t); t.click(); document.body.removeChild(t);
+      }
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      }).then(function (b) {
+        var u = URL.createObjectURL(new Blob([b], { type: 'application/octet-stream' }));
+        save(u);
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      }).catch(function () { save(url); });
+    });
+  });
+})();
