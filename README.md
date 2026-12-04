@@ -141,10 +141,11 @@ Substrates: amorphous film, post-consumer bottle flake, heat-set and polyester t
 
 ```
 index.html    interactive model — 3D lattice, kinetics, rule-outs
+assets/       styles, scripts, fonts, images and the 6THT enzyme geometry
 README.md     this file
 ```
 
-The page is a single self-contained file: Three.js from a CDN, no build step, no dependencies to install. Open `index.html` locally or use the hosted link above.
+The page is static: no build step, nothing to install. Three.js and GSAP are bundled in `assets/vendor`, so it also runs offline. Open `index.html` locally or use the hosted link above.
 
 ## Limitations
 
